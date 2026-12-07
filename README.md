@@ -55,7 +55,7 @@ con la hora.
 | Proyecto | Qué hace | Hecho con |
 |---|---|---|
 | **supermcp** 🔒 | Un servidor MCP que junta detrás de uno solo las herramientas de otros servidores, APIs, bases de datos y el navegador. Nada escribe sin aprobación y los secretos no salen nunca. Con 306 herramientas de 16 servidores, el listado que ve el modelo baja de 287 KB a 1,7 KB. | Python · FastMCP |
-| **skillsf99** 🔒 | 625 skills para Claude Code y Codex en un catálogo por áreas, cada una con su procedencia: origen fijado, licencia y sha256. Un loop de agentes lo mantiene. | Python · Agent Skills |
+| **skillsf99** 🔒 | Más de 600 skills para Claude Code y Codex en un catálogo por áreas, cada una con su procedencia: origen fijado, licencia y sha256. Un loop de agentes lo mantiene. | Python · Agent Skills |
 | [**Portafolio**](https://github.com/bfigueroa99/Portafolio) | Mi sitio: ventanas, dock y terminal sobre una escena de Santiago dibujada en SVG, con la luz de la hora real. | React · Vite · SVG |
 | **Brunell.io** | Analítica de video con IA: un backend de eventos, detección en vivo y un panel de reportes. | Django · YOLO |
 | **Media Master** | Mi tesis: un juego para aprender a distinguir noticias reales de falsas. | Django · React |
