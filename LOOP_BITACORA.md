@@ -47,3 +47,13 @@ Una entrada por iteración (método skillsf99: seguridad/bugs > pruebas > deuda 
 - **Cómo se verificó**: `python3 -m pytest -q tests` → 9 passed; `python3 scripts/verificar_perfil.py` → ok;
   contra el `snake.yml` original (6d8cc3e) marca los 4 problemas. `ruff check scripts tests` → sin hallazgos.
 - **Skill**: `test-driven-development` (skillsf99).
+
+## 2026-12-11 · iteración 5 · AGENTS.md: cómo verificar y estado de snake.yml
+
+- **Qué**: AGENTS.md dice cómo correr la verificación y las pruebas, y documenta el estado real de `snake.yml`
+  (deshabilitado por inactividad, sin rama `output`, la serpiente no sale en el README desde `ded186b`) con la
+  decisión que queda al dueño: habilitarlo y mostrarlo, o borrarlo.
+- **Por qué**: el workflow parecía vivo y no lo está; un agente futuro podía "arreglarlo" o borrarlo sin saber.
+- **Cómo se verificó**: estado leído con `gh api repos/bfigueroa99/bfigueroa99/actions/workflows` (solo
+  lectura) y lista de ramas; `python3 scripts/verificar_perfil.py` → ok.
+- **Skill**: `documentation` / `code-review-and-quality` (skillsf99).

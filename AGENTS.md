@@ -20,3 +20,23 @@ quien lo usa) sigue sus reglas.
 - **Sin los repos a mano**: en Claude Code en la nube, adjunta `bfigueroa99/skillsf99` (y `bfigueroa99/supermcp`
   si hace falta) con `add_repo`, de solo lectura. Si no se puede, sigue con lo que hay y dilo.
 <!-- /skillsf99:enlace -->
+
+## Antes de hacer commit
+
+```sh
+python3 scripts/verificar_perfil.py   # README (alt, imágenes, enlaces) y workflows (cron, SHA, permisos)
+python3 -m pytest -q tests            # o: python3 -m unittest discover tests
+```
+
+Solo usan la biblioteca estándar de Python; no hay nada que instalar.
+
+## snake.yml: estado y decisión pendiente
+
+- Genera `snake.svg` y lo empuja a la rama `output`. Corre por horario (00:00 y 12:00 UTC), a mano y con cada
+  push a `master`; no corre en otras ramas.
+- Al 2026-12-11 GitHub lo tiene **deshabilitado por inactividad**, la rama `output` no existe y el README no
+  muestra la serpiente (se quitó en 2023, commit `ded186b`).
+- Decisión del dueño: o se habilita de nuevo (Actions → Generate snake animation → Enable) y se agrega la imagen
+  al README, o se borra el workflow. Mientras no se decida, déjalo como está.
+- Si se toca: acciones fijadas por SHA con la versión en un comentario, `permissions` mínimos y un cron que no
+  corra cada minuto. `verificar_perfil.py` lo comprueba.
