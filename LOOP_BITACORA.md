@@ -36,3 +36,14 @@ Una entrada por iteración (método skillsf99: seguridad/bugs > pruebas > deuda 
   No se corrió el workflow (no corre en esta rama ni se dispara a mano).
 - **Riesgo**: cambio de versión mayor; en v5 `allow_empty_commit` pasó a `false` por defecto (no afecta aquí,
   `keep_history` no se usa). Conviene una corrida manual (`workflow_dispatch`) tras fusionar.
+
+## 2026-12-11 · iteración 4 · verificación del perfil con pruebas
+
+- **Qué**: `scripts/verificar_perfil.py` (solo biblioteca estándar) revisa que toda `<img>` del README tenga
+  `alt`, que las imágenes locales existan, que los enlaces sean https/mailto/relativos, y en los workflows que
+  ningún cron corra cada minuto, que las acciones estén fijadas por SHA y que haya `permissions:` en la raíz.
+  `tests/test_verificar_perfil.py` lo prueba con casos buenos y malos y exige que este repo pase.
+- **Por qué**: deja como prueba lo arreglado en las iteraciones 1–3, para que no vuelva.
+- **Cómo se verificó**: `python3 -m pytest -q tests` → 9 passed; `python3 scripts/verificar_perfil.py` → ok;
+  contra el `snake.yml` original (6d8cc3e) marca los 4 problemas. `ruff check scripts tests` → sin hallazgos.
+- **Skill**: `test-driven-development` (skillsf99).
