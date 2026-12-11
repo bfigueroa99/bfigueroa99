@@ -10,9 +10,20 @@ on:
     branches:
     - master
 
+# Por defecto el token no puede nada; el job pide solo lo que usa.
+permissions: {}
+
+# Una sola generación a la vez: si se juntan el horario y un push, la nueva espera y no empuja encima.
+concurrency:
+  group: snake-output
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # empujar dist/ a la rama output
 
     steps:
       - name: generate snake.svg
