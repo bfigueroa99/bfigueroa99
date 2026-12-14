@@ -1,0 +1,4 @@
+{
+  "ramas": ["master", "dev"],
+  "porque": "master es el release (lo promueve el dueño y es lo que GitHub muestra en el perfil) y dev se cambia solo por PR fusionado: ninguna se empuja a mano ni se borra"
+}
