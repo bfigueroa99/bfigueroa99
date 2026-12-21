@@ -44,8 +44,9 @@ python3 loop/loop.py contexto
 
 `entorno` termina en `LISTO` o en `FALTA …`; lo que falta no tumba la iteración, pero una puerta con el entorno
 incompleto no aprueba. `contexto` da el turno con su motivo, las ramas, el trabajo ajeno sin integrar, los modos sin
-fuente, los PR contra `dev`, la última entrada y el «Siguiente» del modo. Si el turno es **REPOSO**, termina ahí: sin reclamo, sin commit, con una línea que dice qué lo
-despertaría. Si la rotación te pasó trabajo que el proyecto arrastra (CI rojo, PR viejos), eso va primero.
+fuente, los PR contra `dev`, la última entrada y el «Siguiente» del modo. Si el turno es **REPOSO**, termina ahí:
+sin reclamo, sin commit, con una línea que dice qué lo despertaría. Si la rotación te pasó trabajo que el proyecto
+arrastra (CI rojo, PR viejos), eso va primero.
 
 ## 1. Reclamar
 

@@ -129,7 +129,8 @@ Al final de `loop/BITACORA.md`, una entrada por iteración, sin reescribir las d
 
 `cierre` exige todos los campos menos «Siguiente». Las lecciones van en `loop/LECCIONES.md` con contador; vista dos
 veces, una lección se vuelve prueba o guarda, y su línea lo dice («ya es guarda» o «ya es prueba»). Los veredictos de
-ramas ajenas van en `loop/veredictos.json` (`{"<rama>": {"sha": "...", "veredicto": "RECUPERADO|MUERTO", "motivo": "..."}}`).
+ramas ajenas van en `loop/veredictos.json`:
+`{"<rama>": {"sha": "...", "veredicto": "RECUPERADO|MUERTO", "motivo": "..."}}`.
 
 ## Issues de GitHub
 
@@ -145,7 +146,8 @@ ramas ajenas van en `loop/veredictos.json` (`{"<rama>": {"sha": "...", "veredict
 ## Nunca
 
 - Tocar `master` (el release: lo promueve el dueño); empujar a `dev` a mano (solo por PR fusionado).
-- `push --force`, `+refspec`, `reset --hard`, `--no-verify`; reescribir o borrar una rama ajena.
+- `push --force` o con `+refspec` (el `+` de `git fetch` sí va), `reset --hard`, `--no-verify`; reescribir o borrar una
+  rama ajena.
 - Crear, cambiar o borrar tareas programadas (tampoco `/loop`, `send_later` ni `CronCreate`).
 - Dejar algo corriendo al terminar el turno.
 - Habilitar, deshabilitar o disparar workflows en GitHub: eso lo decide el dueño.
