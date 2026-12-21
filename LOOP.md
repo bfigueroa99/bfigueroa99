@@ -163,7 +163,7 @@ El turno lo dispara la rotación de turnos-loops: abre una sesión, lee `.claude
 ```text
 Haz UNA iteración del loop de bfigueroa99 (repo bfigueroa99/bfigueroa99, el README de perfil). Nadie mira: no preguntes, decide y registra.
 1. En el checkout del repo (si no está, agrégalo con acceso de escritura y clónalo):
-   git fetch -q origin dev && git checkout -q -B loop-base origin/dev
+   git fetch -q origin '+refs/heads/*:refs/remotes/origin/*' && git checkout -q -B loop-base origin/dev
 2. Lee .claude/skills/iteracion/SKILL.md de ese checkout (no la copia que cargó la sesión) y síguela entera.
    Si algo de este prompt la contradice, manda la skill.
 3. La rama del release es del dueño: nunca la toques. No crees, cambies ni borres tareas programadas.

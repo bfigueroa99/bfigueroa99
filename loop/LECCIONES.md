@@ -24,3 +24,9 @@ mejora fuera del loop, 2026-12-21
 L-5 · visto 1 · `gh api` a otro repo de la cuenta respondió 403 «not enabled for this session» (2026-12-21): la
 sesión solo ve los repos adjuntos → PROYECTOS adjunta el repo con `add_repo` antes de dar un dato por no comprobado
 (SKILL.md §3) · mejora fuera del loop, 2026-12-21
+
+L-6 · visto 1 · el clon de la sesión (`git clone --depth 1`, 2026-12-21) tiene `remote.origin.fetch` solo para
+`master`: `git fetch origin dev` no crea `origin/dev` y `git fetch origin` no ve las `loop/N`, así que `reclamar` no
+podía armar su commit o volvía a tomar un número ocupado → el prompt, la skill y `loop.py` (`traer`) bajan todo con
+`+refs/heads/*:refs/remotes/origin/*` · ya es prueba (`test_un_clon_de_una_sola_rama_ve_las_ramas_del_loop`) · mejora
+fuera del loop, 2026-12-21

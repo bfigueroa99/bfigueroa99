@@ -303,6 +303,22 @@ class Reclamar(unittest.TestCase):
         self.assertEqual(vigente["varadas"], [])
         self.assertEqual(vencida["varadas"], ["loop/1"])
 
+    def test_un_clon_de_una_sola_rama_ve_las_ramas_del_loop(self):
+        # `git clone --depth 1` deja remote.origin.fetch solo para su rama: ni `git fetch origin` ni
+        # `git fetch origin dev` traen dev ni loop/N. Sin el refspec explícito, «c» volvía a tomar loop/1, el push
+        # chocaba tres veces y salía Ocupada.
+        self.assertEqual(self.reclamar(self.a, "s-a"), (0, "loop/1"))
+        g(self.a, "push", "-q", "origin", "HEAD:master")
+        c = Path(self.tmp.name) / "c"
+        g(Path(self.tmp.name), "clone", "-q", "--single-branch", "-b", "master", str(self.remoto), str(c))
+        g(c, "fetch", "-q", "origin", "dev")
+        self.assertIsNone(loop.ref("origin/dev", c))  # así llega el clon de la sesión
+        self.assertEqual(self.reclamar(c, "s-c"), (0, "loop/2"))
+        with mock.patch.dict(os.environ, ENV_GIT):
+            loop.traer(c)
+        self.assertEqual([r for _, r, _ in loop.ramas_loop(c)], ["loop/1", "loop/2"])
+        self.assertIsNotNone(loop.ref("origin/dev", c))
+
     def test_sin_sesion_no_reclama(self):
         a = argparse.Namespace(modo="CORRECCION", repo=str(self.a), ahora=AHORA)
         env = {k: v for k, v in ENV_GIT.items() if k not in ("LOOP_SESION", "CLAUDE_CODE_SESSION_ID")}

@@ -27,8 +27,11 @@ Salen de skillsf99 (`ENLACE.md`); sin el clon a mano, sigue sin ellas y anótalo
 
 ```sh
 cd <clon de bfigueroa99/bfigueroa99>
-git fetch -q origin
+git fetch -q --prune origin '+refs/heads/*:refs/remotes/origin/*'
 ```
+
+Con el refspec explícito: en un clon de una sola rama (`git clone --depth 1`), `git fetch origin` no trae `dev`
+ni las `loop/N`. `loop.py` baja así todo lo que mira.
 
 Si el clon está en una rama `loop/*` o tiene cambios sin commitear, no lo toques: trabaja en un worktree propio
 (`git worktree add -B loop-base $(mktemp -d)/w origin/dev`). Si no, `git checkout -q -B loop-base origin/dev`.

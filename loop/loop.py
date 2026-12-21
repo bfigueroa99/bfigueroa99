@@ -67,6 +67,18 @@ def ahora(a) -> dt.datetime:
     return dt.datetime.now(dt.timezone.utc)
 
 
+TODAS = "+refs/heads/*:refs/remotes/origin/*"
+
+
+def traer(cwd: Path | None = None) -> subprocess.CompletedProcess:
+    """Baja todas las ramas del remoto con su refspec explícito.
+
+    Un clon de una sola rama (`git clone --depth 1`, el que trae la sesión) tiene `remote.origin.fetch` solo para su
+    rama: ahí `git fetch origin` no ve `dev` ni las `loop/N`, y `git fetch origin dev` tampoco crea `origin/dev`.
+    """
+    return git("fetch", "-q", "--prune", "origin", TODAS, cwd=cwd)
+
+
 def ref(nombre: str, cwd: Path | None = None) -> str | None:
     r = git("rev-parse", "--verify", "-q", nombre + "^{commit}", cwd=cwd)
     return r.stdout.strip() if r.returncode == 0 else None
@@ -362,6 +374,7 @@ def calcular_turno(a) -> tuple[str, str, list[str]]:
 
 
 def cmd_turno(a) -> int:
+    traer()
     modo, motivo, avisos = calcular_turno(a)
     print(f"{modo}: {motivo}")
     for x in avisos:
@@ -389,7 +402,7 @@ def cmd_issues(a) -> int:
 
 
 def cmd_contexto(a) -> int:
-    git("fetch", "-q", "--prune", "origin")
+    traer()
     modo, motivo, avisos = calcular_turno(a)
     print(f"Turno: {modo}: {motivo}")
     ramas = clasificar_ramas(a)
@@ -442,7 +455,7 @@ def cmd_reclamar(a) -> int:
     if not yo:
         print("reclamar: falta la sesión (CLAUDE_CODE_SESSION_ID o LOOP_SESION)")
         return ENTORNO
-    f = git("fetch", "-q", "--prune", "origin", cwd=cwd)
+    f = traer(cwd)
     if f.returncode != 0:
         print("reclamar: sin remoto:", f.stderr.strip()[:200])
         return SIN_REMOTO
@@ -472,7 +485,7 @@ def cmd_reclamar(a) -> int:
         if not re.search(r"rejected|already exists|fetch first|stale", err, re.I):
             print("reclamar: sin remoto:", err.strip()[:200])
             return SIN_REMOTO
-        git("fetch", "-q", "origin", cwd=cwd)
+        traer(cwd)
     print("reclamar: Ocupada (tres choques seguidos)")
     return OCUPADA
 
@@ -686,6 +699,7 @@ def cmd_puerta(a) -> int:
 
 def cmd_cierre(a) -> int:
     n = a.n
+    traer()  # sin esto, en un clon de una sola rama el push de loop/N no deja origin/loop/N y cierre no sale nunca
     faltas = []
     if git("status", "--porcelain").stdout.strip():
         faltas.append("el árbol tiene cambios sin commitear")
@@ -716,7 +730,7 @@ def cmd_cierre(a) -> int:
 
 
 def cmd_fusionada(a) -> int:
-    git("fetch", "-q", "origin")
+    traer()
     for r in (f"origin/loop/{a.n}", f"loop/{a.n}"):
         sha = ref(r)
         if sha:
