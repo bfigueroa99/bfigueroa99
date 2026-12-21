@@ -7,14 +7,13 @@ github.com/bfigueroa99) de a una iteración por turno:
 - se lee bien: español claro, enlaces que funcionan e imágenes con su texto alternativo;
 - cada cambio llega a `dev` con su puerta en verde, y el release (`master`, lo que GitHub muestra) lo promueve el dueño.
 
-Lo creó la rotación de turnos-loops el 2026-12-14 con la guía `crear-loop` de skillsf99. Las decisiones marcadas
-**(provisional)** las tomó la rotación sin el dueño, a partir del repo y su historia, y esperan su respuesta en el
-issue `loop:necesita-humano` de la creación. El turno lo dispara la rotación (§«La tarea programada»); este loop no
-tiene tarea propia.
+Lo creó la rotación de turnos-loops el 2026-12-14 con la guía `crear-loop` de skillsf99. Las decisiones de su
+creación las tomó la rotación sin el dueño, a partir del repo y su historia, y el dueño las confirmó el 2026-12-17 en
+el issue #6. El turno lo dispara la rotación (§«La tarea programada»); este loop no tiene tarea propia.
 
 ## 1. Directiva vigente
 
-**(provisional)** Que el perfil diga la verdad antes que crecer:
+Que el perfil diga la verdad antes que crecer (confirmada en #6):
 
 1. **Proyectos**: la tabla «Proyectos» y la presentación dicen lo que cada repo es hoy. Una cifra (herramientas,
    skills, servidores) sale del repo que describe, leída en la iteración con `gh api`, y el PR dice de dónde salió;
@@ -24,15 +23,14 @@ tiene tarea propia.
    horario que no corra cada minuto.
 
 **Primero lo que quedó sin fusionar**: la rama `claude/loop5-2026-12-11` (de una sesión anterior, sin PR) trae
-`scripts/verificar_perfil.py` con sus pruebas, el arreglo de `snake.yml` (cron, permisos, SHA) y notas en
-`AGENTS.md`. La primera iteración AUTOMATIZACION la rescata en `loop/N` (puerta, PR, merge) en vez de rehacerla, y
-suma la revisión de workflows a la puerta.
+`scripts/verificar_perfil.py` con sus pruebas, un arreglo de `snake.yml` y notas en `AGENTS.md`. El dueño pidió
+rescatarla y, en el mismo issue, borrar `snake.yml` (#6): la iteración INTEGRA (§2) la trae en `loop/N` sin el
+arreglo ni las notas de `snake.yml`, y suma su revisión de workflows a la puerta.
 
-**Nunca se toca sin un issue del dueño (provisional)**: el banner (`banner.jpg`, lo genera el portafolio), los datos
-de contacto (correo, LinkedIn, portafolio), sumar datos personales nuevos, widgets o imágenes de servicios de
-terceros (tarjetas de estadísticas, contadores de visitas), los detalles internos de un repo privado (solo su
-nombre, qué hace y con qué está hecho), y decidir el destino de `snake.yml` (habilitarlo en GitHub y mostrar la
-serpiente, o borrarlo).
+**Nunca se toca sin un issue del dueño**: el banner (`banner.jpg`, lo genera el portafolio), los datos de contacto
+(correo, LinkedIn, portafolio), sumar datos personales nuevos, widgets o imágenes de servicios de terceros (tarjetas
+de estadísticas, contadores de visitas) y los detalles internos de un repo privado (solo su nombre, qué hace y con
+qué está hecho). El destino de `snake.yml` ya lo decidió el dueño: se borra (#6).
 
 ## 2. Modos y turno
 
@@ -42,10 +40,13 @@ serpiente, o borrarlo).
    iteración entera.
 2. **RAMAS**: hay una rama `loop/N` propia o varada (ajena vencida) sin fusionar: se termina (puerta, PR, merge) o
    se cierra con su motivo en la bitácora. Un reclamo ajeno vigente no se toca.
-3. **PEDIDO**: un issue abierto del dueño (`OWNER`, `MEMBER` o `COLLABORATOR`) sin `loop:ignorar`,
+3. **INTEGRA**: hay trabajo ajeno al loop sin integrar: un PR abierto contra `dev` desde una rama que no es
+   `loop/N`, o una rama de otra sesión sin PR y sin veredicto en `loop/veredictos.json`. Se integra uno (§5).
+4. **PEDIDO**: un issue abierto del dueño (`OWNER`, `MEMBER` o `COLLABORATOR`) sin `loop:ignorar`,
    `loop:necesita-humano` ni `loop:en-curso`, el de número más bajo.
-4. El modo con más deuda: iteraciones desde su última vez × su peso.
-5. **REPOSO**: las dos últimas entradas rindieron `nada` o `loop` y `dev` no recibió cambios ajenos al loop desde
+5. El modo con más deuda: iteraciones desde su última vez × su peso, entre los que tienen fuente en `dev`. Un modo
+   sin fuente (columna «Tiene trabajo cuando») no se elige: `contexto` dice cuáles y por qué.
+6. **REPOSO**: las dos últimas entradas rindieron `nada` o `loop` y `dev` no recibió cambios ajenos al loop desde
    entonces. El reposo no reclama, no escribe bitácora ni hace commit; dice qué lo despertaría.
 
 | Modo | Peso | Qué hace | Tiene trabajo cuando |
@@ -53,14 +54,13 @@ serpiente, o borrarlo).
 | **PROYECTOS** | 3 | la tabla de proyectos y la presentación al día con lo que los repos son | un repo cambió lo que hace, su stack o sus cifras, o un proyecto de la cuenta falta o sobra |
 | **CORRECCION** | 2 | español, datos, enlaces y accesibilidad de lo que ya está escrito | se encuentra un error al releer el perfil |
 | **AUTOMATIZACION** | 1 | los workflows de `.github/` y sus comprobaciones | un workflow tiene una acción sin fijar, permisos de más o un horario roto |
-| **META** | 1 | el propio loop: una guarda nueva que reemplaza una nota, sin aflojar la puerta | una lección se vio dos veces o la salud lo pide |
+| **META** | 1 | el propio loop: una guarda nueva que reemplaza una nota, sin aflojar la puerta | una lección se vio dos veces y su línea no dice todavía «ya es guarda» o «ya es prueba» |
 
 Un modo sin trabajo de verdad no se fuerza: se anota con `Rinde: nada` y su motivo, y la próxima vez cede. El
 perfil es corto: lo normal es que el loop llegue pronto a REPOSO, y eso está bien.
 
-**Ramas que no son del loop**: el repo tiene trabajo en ramas sin fusionar (otras sesiones, sin reclamo). Antes de
-cambiar un archivo, mira si alguna rama del remoto ya lo trae (`git log origin/<rama> -- <archivo>`): si lo trae, la
-iteración es rescatar ese trabajo en `loop/N` (puerta, PR, merge) y no hacerlo de nuevo.
+El trabajo de otras sesiones que quedó en ramas sin fusionar no se rehace: `turno` lo ve (INTEGRA) antes que los
+pedidos y los modos.
 
 ## 3. Una iteración
 
@@ -91,12 +91,17 @@ Nunca se encadena con otra orden (`&&`, `;`, `| tail`) ni se lee `$?` después d
   bitácora, y `cierre` lo comprueba.
 - **Trinquete**: subir la base de pruebas va en el mismo commit que suma las pruebas.
 - **Lo que no corrió falla**: no hay SKIP. Sin pruebas, el paso `pruebas` vale solo mientras la base sea 0.
-- **Cómo se ve no es parte de la puerta (provisional)**: GitHub dibuja el README con su propio HTML. Un cambio de
+- **Cómo se ve no es parte de la puerta**: GitHub dibuja el README con su propio HTML. Un cambio de
   presentación dice en el PR que no se vio dibujado; si hay navegador, la iteración lo mira en el PR y lo anota en
   «Verificación».
 
 ## 5. Por modo
 
+- **INTEGRA**: desde `loop/N` (que sale de `dev`), `git merge --no-ff origin/<rama ajena>` y la puerta sobre esa
+  mezcla. Lo que una decisión del dueño ya superó no se trae (de `claude/loop5-2026-12-11`, `snake.yml` y sus notas:
+  #6). En verde: sube la base de pruebas si la rama trae pruebas (con `Frontera:`), anota la rama en
+  `loop/veredictos.json` como `RECUPERADO` con su sha y sigue el camino de siempre (PR de `loop/N` a `dev`, merge).
+  Una rama que no vale la pena (repetida, vacía, superada) se anota `MUERTO` con su sha y su motivo, sin borrarla.
 - **PROYECTOS**: un proyecto por iteración. Lee el repo (README, `AGENTS.md`, su última actividad) con `gh api`;
   la fila dice qué hace para quien no lo conoce, en una o dos frases, y su stack real. Lo que no se pueda comprobar
   no se escribe. La lista de proyectos de la cuenta es la de skillsf99 (su mapa de proyectos, en la carpeta loop de ese repo).
@@ -123,7 +128,8 @@ Al final de `loop/BITACORA.md`, una entrada por iteración, sin reescribir las d
 ```
 
 `cierre` exige todos los campos menos «Siguiente». Las lecciones van en `loop/LECCIONES.md` con contador; vista dos
-veces, una lección se vuelve prueba o guarda.
+veces, una lección se vuelve prueba o guarda, y su línea lo dice («ya es guarda» o «ya es prueba»). Los veredictos de
+ramas ajenas van en `loop/veredictos.json` (`{"<rama>": {"sha": "...", "veredicto": "RECUPERADO|MUERTO", "motivo": "..."}}`).
 
 ## Issues de GitHub
 
@@ -139,7 +145,7 @@ veces, una lección se vuelve prueba o guarda.
 ## Nunca
 
 - Tocar `master` (el release: lo promueve el dueño); empujar a `dev` a mano (solo por PR fusionado).
-- `push --force`, `+refspec`, `reset --hard`, `--no-verify`.
+- `push --force`, `+refspec`, `reset --hard`, `--no-verify`; reescribir o borrar una rama ajena.
 - Crear, cambiar o borrar tareas programadas (tampoco `/loop`, `send_later` ni `CronCreate`).
 - Dejar algo corriendo al terminar el turno.
 - Habilitar, deshabilitar o disparar workflows en GitHub: eso lo decide el dueño.
