@@ -2,7 +2,7 @@
   <img src="banner.jpg" alt="Benjamin Figueroa, Ingeniero de Software en Santiago, Chile. La cordillera de los Andes con arrebol detrás de la ciudad." width="100%" />
 </a>
 
-### Hola
+## Sobre mí
 
 Soy Benjamin Figueroa, **ingeniero de software** en Santiago, Chile. Hago aplicaciones web de punta a punta: el
 backend que guarda y decide, y el panel donde alguien mira los datos y entiende qué pasó. En paralelo construyo
@@ -18,7 +18,30 @@ herramientas para que los agentes de IA trabajen con orden y sin sorpresas.
   <a href="mailto:bfigueroa@miuandes.cl"><img alt="Correo" src="https://img.shields.io/badge/Correo-656d76?style=for-the-badge&logo=gmail&logoColor=white" /></a>
 </p>
 
-### Tecnologías
+## Proyectos
+
+Todo, con su ficha y una terminal para recorrerlo, está en mi
+[portafolio](https://portafolio-f99-s-projects.vercel.app): un escritorio sobre la cordillera de Santiago que cambia
+con la hora.
+
+- **supermcp** · 🔒 privado · <sub>Python · FastMCP</sub><br />
+  Un servidor MCP que junta detrás de uno solo las herramientas de otros servidores, APIs, bases de datos y el
+  navegador. Nada escribe sin aprobación y los secretos no salen nunca. Con 306 herramientas de 16 servidores, el
+  listado que ve el modelo baja de 287 KB a 1,7 KB.
+- **skillsf99** · 🔒 privado · <sub>Python · Agent Skills</sub><br />
+  Más de 600 skills para Claude Code y Codex en un catálogo por áreas, cada una con su procedencia: origen fijado,
+  licencia y sha256. Un loop de agentes lo mantiene.
+- [**Portafolio**](https://github.com/bfigueroa99/Portafolio) · <sub>React · Vite · SVG</sub><br />
+  Mi sitio: un escritorio Linux, al estilo de GNOME, con ventanas, dock y terminal sobre una escena de Santiago
+  dibujada en SVG, con la luz de la hora real.
+- **Brunell.io** · <sub>Django · YOLO</sub><br />
+  Analítica de video con IA: un backend de eventos, detección en vivo y un panel de reportes.
+- **Media Master** · <sub>Django · React</sub><br />
+  Mi tesis: un juego para aprender a distinguir noticias reales de falsas.
+
+<sub>«Privado»: el código del repositorio no es público.</sub>
+
+## Tecnologías
 
 **Lenguajes**<br />
 <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
@@ -46,25 +69,4 @@ herramientas para que los agentes de IA trabajen con orden y sin sorpresas.
 <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" />
 <img alt="uv" src="https://img.shields.io/badge/uv-DE5FE9?style=flat-square&logo=uv&logoColor=white" />
 
-### Proyectos
-
-Todo, con su ficha y una terminal para recorrerlo, está en mi
-[portafolio](https://portafolio-f99-s-projects.vercel.app): un escritorio sobre la cordillera de Santiago que cambia
-con la hora.
-
-- **supermcp** · 🔒 privado · <sub>Python · FastMCP</sub><br />
-  Un servidor MCP que junta detrás de uno solo las herramientas de otros servidores, APIs, bases de datos y el
-  navegador. Nada escribe sin aprobación y los secretos no salen nunca. Con 306 herramientas de 16 servidores, el
-  listado que ve el modelo baja de 287 KB a 1,7 KB.
-- **skillsf99** · 🔒 privado · <sub>Python · Agent Skills</sub><br />
-  Más de 600 skills para Claude Code y Codex en un catálogo por áreas, cada una con su procedencia: origen fijado,
-  licencia y sha256. Un loop de agentes lo mantiene.
-- [**Portafolio**](https://github.com/bfigueroa99/Portafolio) · <sub>React · Vite · SVG</sub><br />
-  Mi sitio: un escritorio Linux, al estilo de GNOME, con ventanas, dock y terminal sobre una escena de Santiago
-  dibujada en SVG, con la luz de la hora real.
-- **Brunell.io** · <sub>Django · YOLO</sub><br />
-  Analítica de video con IA: un backend de eventos, detección en vivo y un panel de reportes.
-- **Media Master** · <sub>Django · React</sub><br />
-  Mi tesis: un juego para aprender a distinguir noticias reales de falsas.
-
-<sub>«Privado»: el código del repositorio no es público. El banner es la escena del portafolio a la hora del arrebol.</sub>
+<sub>El banner es la escena del portafolio a la hora del arrebol.</sub>
