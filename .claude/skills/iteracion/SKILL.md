@@ -14,6 +14,7 @@ Salen de skillsf99 (`ENLACE.md`); sin el clon a mano, sigue sin ellas y anótalo
 
 | Paso o modo | Skill | Cuándo, y cuándo no |
 |---|---|---|
+| INTEGRA | `finishing-a-development-branch` | al traer una rama ajena: mezcla, puerta y PR; no para reescribirla |
 | PROYECTOS, CORRECCION | `source-driven-development` | cuando una cifra o una afirmación sobre un repo necesita su fuente; no para estilo |
 | PROYECTOS, CORRECCION | `ux-copy` | al reescribir una frase del perfil; no para cambiar un dato |
 | CORRECCION | `accessibility-review` | al tocar imágenes, badges o tablas; no para texto corrido |
@@ -26,8 +27,11 @@ Salen de skillsf99 (`ENLACE.md`); sin el clon a mano, sigue sin ellas y anótalo
 
 ```sh
 cd <clon de bfigueroa99/bfigueroa99>
-git fetch -q origin
+git fetch -q --prune origin '+refs/heads/*:refs/remotes/origin/*'
 ```
+
+Con el refspec explícito: en un clon de una sola rama (`git clone --depth 1`), `git fetch origin` no trae `dev`
+ni las `loop/N`. `loop.py` baja así todo lo que mira.
 
 Si el clon está en una rama `loop/*` o tiene cambios sin commitear, no lo toques: trabaja en un worktree propio
 (`git worktree add -B loop-base $(mktemp -d)/w origin/dev`). Si no, `git checkout -q -B loop-base origin/dev`.
@@ -39,9 +43,10 @@ python3 loop/loop.py contexto
 ```
 
 `entorno` termina en `LISTO` o en `FALTA …`; lo que falta no tumba la iteración, pero una puerta con el entorno
-incompleto no aprueba. `contexto` da el turno con su motivo, las ramas, los PR contra `dev`, la última entrada y el
-«Siguiente» del modo. Si el turno es **REPOSO**, termina ahí: sin reclamo, sin commit, con una línea que dice qué lo
-despertaría. Si la rotación te pasó trabajo que el proyecto arrastra (CI rojo, PR viejos), eso va primero.
+incompleto no aprueba. `contexto` da el turno con su motivo, las ramas, el trabajo ajeno sin integrar, los modos sin
+fuente, los PR contra `dev`, la última entrada y el «Siguiente» del modo. Si el turno es **REPOSO**, termina ahí:
+sin reclamo, sin commit, con una línea que dice qué lo despertaría. Si la rotación te pasó trabajo que el proyecto
+arrastra (CI rojo, PR viejos), eso va primero.
 
 ## 1. Reclamar
 
@@ -64,11 +69,12 @@ iteración. Si sale 3, mira `entorno`.
 
 ## 3. Un cambio
 
-Uno, del modo que tocó, que quien visita el perfil note (LOOP.md §5 dice qué es un buen cambio en cada modo).
-Antes, mira si otra rama del remoto ya lo trae (LOOP.md §2, «Ramas que no son del loop»). Lo que vale en todo modo:
+Uno, del modo que tocó, que quien visita el perfil note (LOOP.md §5 dice qué es un buen cambio en cada modo). Lo
+que vale en todo modo:
 
 - Un dato sobre un repo se lee de ese repo en la iteración (`gh api repos/<dueño>/<repo>/readme -H "Accept:
-  application/vnd.github.raw"`); si la sesión no puede leerlo, el dato no cambia y el PR lo dice.
+  application/vnd.github.raw"`). Un 403 «not enabled for this session» dice que la sesión no tiene ese repo, no que
+  no exista: adjúntalo con `add_repo` (lectura) y vuelve a leer. Si no se puede, el dato no cambia y el PR lo dice.
 - Un script nuevo va en `scripts/` con su prueba en `tests/test_<nombre>.py`, vista fallar sin el código; si suma
   pruebas, sube `loop/puerta_base.json` en el mismo commit.
 - Nada de lo que LOOP.md §1 dice que no se toca. Mensajes de commit con `git commit -F <archivo>`.
