@@ -16,9 +16,9 @@ herramientas para que los agentes de IA trabajen con orden y sin sorpresas.
 - **Datos e infraestructura**: PostgreSQL, Docker y Git
 
 <p>
-  <a href="https://portafolio-f99-s-projects.vercel.app"><img alt="Portafolio" src="https://img.shields.io/badge/Portafolio-1c71d8?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
-  <a href="https://www.linkedin.com/in/bfigueroag"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc+PHBhdGggZmlsbD0nd2hpdGUnIGQ9J000IDloMy41djExSDR6TTUuNzUgMy41YTIgMiAwIDEgMSAwIDQgMiAyIDAgMCAxIDAtNHpNOS41IDlIMTN2MS42Yy41LS45IDEuNy0xLjg1IDMuNS0xLjg1IDMuNyAwIDQuNSAyLjQgNC41IDUuNlYyMGgtMy41di01YzAtMS4yIDAtMi44LTEuNzUtMi44UzEzIDEzLjUgMTMgMTQuOVYyMEg5LjV6Jy8+PC9zdmc+" /></a>
-  <a href="mailto:bfigueroa@miuandes.cl"><img alt="Correo" src="https://img.shields.io/badge/Correo-656d76?style=for-the-badge&logo=gmail&logoColor=white" /></a>
+  <a href="https://portafolio-f99-s-projects.vercel.app"><img alt="Portafolio" src="insignias/portafolio.svg" height="28" /></a>
+  <a href="https://www.linkedin.com/in/bfigueroag"><img alt="LinkedIn" src="insignias/linkedin.svg" height="28" /></a>
+  <a href="mailto:bfigueroa@miuandes.cl"><img alt="Correo" src="insignias/correo.svg" height="28" /></a>
 </p>
 
 ## Proyectos
@@ -47,29 +47,29 @@ con la hora.
 ## Tecnologías
 
 **Lenguajes**<br />
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=111111" />
-<img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
-<img alt="Ruby" src="https://img.shields.io/badge/Ruby-CC342D?style=flat-square&logo=ruby&logoColor=white" />
-<img alt="C" src="https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=111111" />
-<img alt="C++" src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white" />
+<img alt="Python" src="insignias/python.svg" />
+<img alt="JavaScript" src="insignias/javascript.svg" />
+<img alt="TypeScript" src="insignias/typescript.svg" />
+<img alt="Ruby" src="insignias/ruby.svg" />
+<img alt="C" src="insignias/c.svg" />
+<img alt="C++" src="insignias/c-mas-mas.svg" />
 
 **Web**<br />
-<img alt="Django" src="https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white" />
-<img alt="Ruby on Rails" src="https://img.shields.io/badge/Ruby%20on%20Rails-D30001?style=flat-square&logo=rubyonrails&logoColor=white" />
-<img alt="Node.js" src="https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" />
-<img alt="React" src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" />
-<img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" />
+<img alt="Django" src="insignias/django.svg" />
+<img alt="Ruby on Rails" src="insignias/ruby-on-rails.svg" />
+<img alt="Node.js" src="insignias/nodejs.svg" />
+<img alt="React" src="insignias/react.svg" />
+<img alt="Vite" src="insignias/vite.svg" />
 
 **Datos e IA**<br />
-<img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
-<img alt="YOLO" src="https://img.shields.io/badge/YOLO-111F68?style=flat-square&logo=ultralytics&logoColor=white" />
-<img alt="MCP" src="https://img.shields.io/badge/MCP-656d76?style=flat-square&logo=modelcontextprotocol&logoColor=white" />
-<img alt="Claude Code" src="https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white" />
+<img alt="PostgreSQL" src="insignias/postgresql.svg" />
+<img alt="YOLO" src="insignias/yolo.svg" />
+<img alt="MCP" src="insignias/mcp.svg" />
+<img alt="Claude Code" src="insignias/claude-code.svg" />
 
 **Herramientas**<br />
-<img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" />
-<img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" />
-<img alt="uv" src="https://img.shields.io/badge/uv-DE5FE9?style=flat-square&logo=uv&logoColor=white" />
+<img alt="Docker" src="insignias/docker.svg" />
+<img alt="Git" src="insignias/git.svg" />
+<img alt="uv" src="insignias/uv.svg" />
 
 <sub>El banner es la escena del portafolio a la hora del arrebol.</sub>

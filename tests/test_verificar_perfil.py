@@ -50,6 +50,17 @@ class PruebasReadme(RepoTemporal):
         self.escribir("README.md", '<img src="falta.png" alt="a" />')
         self.assertIn("no existe", vp.revisar_readme(self.raiz)[0])
 
+    def test_imagen_de_otro_servicio(self):
+        # Si ese servicio se cae o está bloqueado, el perfil queda con huecos.
+        for texto in ('<img src="https://img.shields.io/badge/Python-3776AB" alt="Python" />',
+                      "![Python](https://img.shields.io/badge/Python-3776AB)",
+                      '<picture><source srcset="https://x.cl/a.png 2x" /></picture>'):
+            with self.subTest(texto=texto):
+                self.escribir("README.md", texto)
+                errores = vp.revisar_readme(self.raiz)
+                self.assertEqual(len(errores), 1, errores)
+                self.assertIn("imagen de otro servicio", errores[0])
+
     def test_srcset_local_inexistente(self):
         self.escribir("a.jpg", "x")
         self.escribir("README.md", '<picture><source media="(max-width: 600px)" srcset="falta.jpg 1x, a.jpg 2x" />'

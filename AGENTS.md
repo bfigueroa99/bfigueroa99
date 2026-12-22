@@ -4,6 +4,8 @@ El README de perfil de GitHub de Benjamin (`README.md`, con `banner.jpg`). Todo 
 
 - **Ramas**: `dev` es la de integración; `master` es el release, lo que GitHub muestra en el perfil, y solo lo
   promueve el dueño. Nadie empuja a `master`, y a `dev` se llega por PR fusionado con commit de merge.
+- **Insignias**: viven en `insignias/`, no se piden a shields.io cada vez que alguien abre el perfil. Una nueva se baja de
+  `https://img.shields.io/badge/<nombre>-<color>?style=flat-square&logo=<logo>` y se guarda ahí, en ese mismo estilo.
 - **El loop**: `LOOP.md` (protocolo, directiva y lo que no se toca) y `.claude/skills/iteracion/SKILL.md`
   (`/iteracion`). Su herramienta es `loop/loop.py`; la bitácora, `loop/BITACORA.md` (se lee por la cola).
 - **Puerta**: `python3 loop/loop.py puerta`, antes de cada PR. Un comando, un código: 0 verde. Revisa el README
