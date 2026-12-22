@@ -6,6 +6,7 @@ Sale con 0 si todo está bien y con 1 si hay problemas (los lista en stderr).
 
 README.md:
   - toda <img> lleva alt no vacío;
+  - toda imagen está en el repo: si la sirve otro y se cae, el perfil queda con huecos;
   - toda imagen local (src relativo, o en el srcset de un <source> de <picture>) existe en el repo;
   - todo enlace local (relativo, sin contar «#ancla») apunta a un archivo que existe;
   - los enlaces y fuentes son https:, mailto: o relativos (nada de http: plano).
@@ -25,6 +26,7 @@ SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 CRON_RE = re.compile(r"""cron:\s*["']?([^"'\n#]+)""")
 USES_RE = re.compile(r"""^\s*-?\s*uses:\s*["']?([^"'\s#]+)""", re.MULTILINE)
 MD_LINK_RE = re.compile(r"\]\(([^)\s]+)")
+MD_IMG_RE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)")
 
 
 class _Etiquetas(HTMLParser):
@@ -72,6 +74,9 @@ def revisar_readme(raiz: Path) -> list[str]:
         if _es_relativa(src) and not (raiz / src.split("#")[0]).exists():
             errores.append(f"README.md: imagen local que no existe (srcset): {src}")
     imagenes = {img.get("src") for img in p.imgs} | set(p.srcset)
+    for src in sorted({s for s in imagenes if s} | set(MD_IMG_RE.findall(texto))):
+        if not _es_relativa(src):
+            errores.append(f"README.md: imagen de otro servicio (guárdala en el repo): {src[:80]}")
     for url in p.urls + p.srcset + MD_LINK_RE.findall(texto):
         if url.startswith("#"):
             continue
