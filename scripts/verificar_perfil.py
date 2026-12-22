@@ -7,6 +7,7 @@ Sale con 0 si todo está bien y con 1 si hay problemas (los lista en stderr).
 README.md:
   - toda <img> lleva alt no vacío;
   - toda imagen local (src relativo) existe en el repo;
+  - todo enlace local (relativo, sin contar «#ancla») apunta a un archivo que existe;
   - los enlaces y fuentes son https:, mailto: o relativos (nada de http: plano).
 .github/workflows/*.yml:
   - ningún cron corre cada minuto (campo de minutos "*" o "*/1");
@@ -60,10 +61,15 @@ def revisar_readme(raiz: Path) -> list[str]:
         src = img.get("src") or "(sin src)"
         if not (img.get("alt") or "").strip():
             errores.append(f"README.md: <img> sin alt: {src[:60]}")
-        if img.get("src") and _es_relativa(img["src"]) and not (raiz / img["src"]).exists():
+        if img.get("src") and _es_relativa(img["src"]) and not (raiz / img["src"].split("#")[0]).exists():
             errores.append(f"README.md: imagen local que no existe: {img['src']}")
+    imagenes = {img.get("src") for img in p.imgs}
     for url in p.urls + MD_LINK_RE.findall(texto):
-        if _es_relativa(url) or url.startswith("#"):
+        if url.startswith("#"):
+            continue
+        if _es_relativa(url):
+            if url not in imagenes and not (raiz / url.split("#")[0]).exists():
+                errores.append(f"README.md: enlace local que no existe: {url}")
             continue
         if not url.startswith(("https://", "mailto:")):
             errores.append(f"README.md: enlace que no es https ni mailto: {url[:80]}")

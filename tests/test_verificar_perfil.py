@@ -50,6 +50,13 @@ class PruebasReadme(RepoTemporal):
         self.escribir("README.md", '<img src="falta.png" alt="a" />')
         self.assertIn("no existe", vp.revisar_readme(self.raiz)[0])
 
+    def test_enlace_local_inexistente(self):
+        self.escribir("LEEME.md", "x")
+        self.escribir("README.md", '<a href="falta.md">x</a> [y](otra/falta.md#seccion) [z](LEEME.md#a) [w](#arriba)')
+        errores = vp.revisar_readme(self.raiz)
+        self.assertEqual(len(errores), 2, errores)
+        self.assertTrue(all("enlace local que no existe" in e for e in errores))
+
     def test_enlace_http_plano(self):
         self.escribir("README.md", '<a href="http://inseguro.cl">x</a> [y](http://otro.cl)')
         self.assertEqual(len(vp.revisar_readme(self.raiz)), 2)
