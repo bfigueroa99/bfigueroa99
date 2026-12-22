@@ -1,5 +1,8 @@
 <a href="https://portafolio-f99-s-projects.vercel.app">
-  <img src="banner.jpg" alt="Abre el portafolio. Banner: Benjamin Figueroa, ingeniero de software en Santiago, Chile: aplicaciones web de punta a punta y herramientas para agentes de IA. De fondo, la cordillera de los Andes con arrebol detrás de la ciudad." width="100%" />
+  <picture>
+    <source media="(max-width: 600px)" srcset="banner-movil.jpg" />
+    <img src="banner.jpg" alt="Abre el portafolio. Banner: Benjamin Figueroa, ingeniero de software en Santiago, Chile: aplicaciones web de punta a punta y herramientas para agentes de IA. De fondo, la cordillera de los Andes con arrebol detrás de la ciudad." width="100%" />
+  </picture>
 </a>
 
 ## Sobre mí

@@ -6,7 +6,7 @@ Sale con 0 si todo está bien y con 1 si hay problemas (los lista en stderr).
 
 README.md:
   - toda <img> lleva alt no vacío;
-  - toda imagen local (src relativo) existe en el repo;
+  - toda imagen local (src relativo, o en el srcset de un <source> de <picture>) existe en el repo;
   - todo enlace local (relativo, sin contar «#ancla») apunta a un archivo que existe;
   - los enlaces y fuentes son https:, mailto: o relativos (nada de http: plano).
 .github/workflows/*.yml:
@@ -32,6 +32,7 @@ class _Etiquetas(HTMLParser):
         super().__init__()
         self.imgs: list[dict[str, str | None]] = []
         self.urls: list[str] = []
+        self.srcset: list[str] = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -39,6 +40,10 @@ class _Etiquetas(HTMLParser):
             self.imgs.append(a)
             if a.get("src"):
                 self.urls.append(a["src"])
+        if tag == "source" and a.get("srcset"):
+            for candidata in a["srcset"].split(","):
+                if candidata.split():
+                    self.srcset.append(candidata.split()[0])
         if tag == "a" and a.get("href"):
             self.urls.append(a["href"])
 
@@ -63,8 +68,11 @@ def revisar_readme(raiz: Path) -> list[str]:
             errores.append(f"README.md: <img> sin alt: {src[:60]}")
         if img.get("src") and _es_relativa(img["src"]) and not (raiz / img["src"].split("#")[0]).exists():
             errores.append(f"README.md: imagen local que no existe: {img['src']}")
-    imagenes = {img.get("src") for img in p.imgs}
-    for url in p.urls + MD_LINK_RE.findall(texto):
+    for src in p.srcset:
+        if _es_relativa(src) and not (raiz / src.split("#")[0]).exists():
+            errores.append(f"README.md: imagen local que no existe (srcset): {src}")
+    imagenes = {img.get("src") for img in p.imgs} | set(p.srcset)
+    for url in p.urls + p.srcset + MD_LINK_RE.findall(texto):
         if url.startswith("#"):
             continue
         if _es_relativa(url):

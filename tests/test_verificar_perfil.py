@@ -50,6 +50,14 @@ class PruebasReadme(RepoTemporal):
         self.escribir("README.md", '<img src="falta.png" alt="a" />')
         self.assertIn("no existe", vp.revisar_readme(self.raiz)[0])
 
+    def test_srcset_local_inexistente(self):
+        self.escribir("a.jpg", "x")
+        self.escribir("README.md", '<picture><source media="(max-width: 600px)" srcset="falta.jpg 1x, a.jpg 2x" />'
+                                   '<img src="a.jpg" alt="a" /></picture>')
+        errores = vp.revisar_readme(self.raiz)
+        self.assertEqual(len(errores), 1, errores)
+        self.assertIn("falta.jpg", errores[0])
+
     def test_enlace_local_inexistente(self):
         self.escribir("LEEME.md", "x")
         self.escribir("README.md", '<a href="falta.md">x</a> [y](otra/falta.md#seccion) [z](LEEME.md#a) [w](#arriba)')
