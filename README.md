@@ -15,7 +15,7 @@ herramientas para que los agentes de IA trabajen con orden y sin sorpresas.
 <p>
   <a href="https://portafolio-f99-s-projects.vercel.app"><img alt="Portafolio" src="https://img.shields.io/badge/Portafolio-1c71d8?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
   <a href="https://www.linkedin.com/in/bfigueroag"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc+PHBhdGggZmlsbD0nd2hpdGUnIGQ9J000IDloMy41djExSDR6TTUuNzUgMy41YTIgMiAwIDEgMSAwIDQgMiAyIDAgMCAxIDAtNHpNOS41IDlIMTN2MS42Yy41LS45IDEuNy0xLjg1IDMuNS0xLjg1IDMuNyAwIDQuNSAyLjQgNC41IDUuNlYyMGgtMy41di01YzAtMS4yIDAtMi44LTEuNzUtMi44UzEzIDEzLjUgMTMgMTQuOVYyMEg5LjV6Jy8+PC9zdmc+" /></a>
-  <a href="mailto:bfigueroa@miuandes.cl"><img alt="Correo" src="https://img.shields.io/badge/Correo-17191d?style=for-the-badge&logo=gmail&logoColor=white" /></a>
+  <a href="mailto:bfigueroa@miuandes.cl"><img alt="Correo" src="https://img.shields.io/badge/Correo-656d76?style=for-the-badge&logo=gmail&logoColor=white" /></a>
 </p>
 
 ### Tecnologías
@@ -38,7 +38,7 @@ herramientas para que los agentes de IA trabajen con orden y sin sorpresas.
 **Datos e IA**<br />
 <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
 <img alt="YOLO" src="https://img.shields.io/badge/YOLO-111F68?style=flat-square&logo=ultralytics&logoColor=white" />
-<img alt="MCP" src="https://img.shields.io/badge/MCP-17191d?style=flat-square&logo=modelcontextprotocol&logoColor=white" />
+<img alt="MCP" src="https://img.shields.io/badge/MCP-656d76?style=flat-square&logo=modelcontextprotocol&logoColor=white" />
 <img alt="Claude Code" src="https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white" />
 
 **Herramientas**<br />
