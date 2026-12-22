@@ -1,0 +1,166 @@
+# Loop de bfigueroa99
+
+El loop cuida el README de perfil de GitHub de Benjamin (`README.md`, el que GitHub muestra en
+github.com/bfigueroa99) de a una iteración por turno:
+
+- lo que dice el perfil de cada proyecto es verdad hoy: nombre, qué hace, con qué está hecho y sus cifras;
+- se lee bien: español claro, enlaces que funcionan e imágenes con su texto alternativo;
+- cada cambio llega a `dev` con su puerta en verde, y el release (`master`, lo que GitHub muestra) lo promueve el dueño.
+
+Lo creó la rotación de turnos-loops el 2026-12-14 con la guía `crear-loop` de skillsf99. Las decisiones marcadas
+**(provisional)** las tomó la rotación sin el dueño, a partir del repo y su historia, y esperan su respuesta en el
+issue `loop:necesita-humano` de la creación. El turno lo dispara la rotación (§«La tarea programada»); este loop no
+tiene tarea propia.
+
+## 1. Directiva vigente
+
+**(provisional)** Que el perfil diga la verdad antes que crecer:
+
+1. **Proyectos**: la tabla «Proyectos» y la presentación dicen lo que cada repo es hoy. Una cifra (herramientas,
+   skills, servidores) sale del repo que describe, leída en la iteración con `gh api`, y el PR dice de dónde salió;
+   si no se puede leer, la cifra no se cambia ni se agrega, y el PR lo dice («no comprobado»).
+2. **Corrección**: español de Chile, sin relleno; enlaces vivos; toda imagen con su `alt`.
+3. **Automatización**: los workflows de `.github/workflows/` con acciones fijadas por SHA, permisos mínimos y un
+   horario que no corra cada minuto.
+
+**Primero lo que quedó sin fusionar**: la rama `claude/loop5-2026-12-11` (de una sesión anterior, sin PR) trae
+`scripts/verificar_perfil.py` con sus pruebas, el arreglo de `snake.yml` (cron, permisos, SHA) y notas en
+`AGENTS.md`. La primera iteración AUTOMATIZACION la rescata en `loop/N` (puerta, PR, merge) en vez de rehacerla, y
+suma la revisión de workflows a la puerta.
+
+**Nunca se toca sin un issue del dueño (provisional)**: el banner (`banner.jpg`, lo genera el portafolio), los datos
+de contacto (correo, LinkedIn, portafolio), sumar datos personales nuevos, widgets o imágenes de servicios de
+terceros (tarjetas de estadísticas, contadores de visitas), los detalles internos de un repo privado (solo su
+nombre, qué hace y con qué está hecho), y decidir el destino de `snake.yml` (habilitarlo en GitHub y mostrar la
+serpiente, o borrarlo).
+
+## 2. Modos y turno
+
+`python3 loop/loop.py turno` decide, sobre `origin/dev`, con esta escalera:
+
+1. **REPARA**: la línea base de la iteración (la puerta en `origin/dev` recién salida) está roja. Arreglarla es la
+   iteración entera.
+2. **RAMAS**: hay una rama `loop/N` propia o varada (ajena vencida) sin fusionar: se termina (puerta, PR, merge) o
+   se cierra con su motivo en la bitácora. Un reclamo ajeno vigente no se toca.
+3. **PEDIDO**: un issue abierto del dueño (`OWNER`, `MEMBER` o `COLLABORATOR`) sin `loop:ignorar`,
+   `loop:necesita-humano` ni `loop:en-curso`, el de número más bajo.
+4. El modo con más deuda: iteraciones desde su última vez × su peso.
+5. **REPOSO**: las dos últimas entradas rindieron `nada` o `loop` y `dev` no recibió cambios ajenos al loop desde
+   entonces. El reposo no reclama, no escribe bitácora ni hace commit; dice qué lo despertaría.
+
+| Modo | Peso | Qué hace | Tiene trabajo cuando |
+|---|---|---|---|
+| **PROYECTOS** | 3 | la tabla de proyectos y la presentación al día con lo que los repos son | un repo cambió lo que hace, su stack o sus cifras, o un proyecto de la cuenta falta o sobra |
+| **CORRECCION** | 2 | español, datos, enlaces y accesibilidad de lo que ya está escrito | se encuentra un error al releer el perfil |
+| **AUTOMATIZACION** | 1 | los workflows de `.github/` y sus comprobaciones | un workflow tiene una acción sin fijar, permisos de más o un horario roto |
+| **META** | 1 | el propio loop: una guarda nueva que reemplaza una nota, sin aflojar la puerta | una lección se vio dos veces o la salud lo pide |
+
+Un modo sin trabajo de verdad no se fuerza: se anota con `Rinde: nada` y su motivo, y la próxima vez cede. El
+perfil es corto: lo normal es que el loop llegue pronto a REPOSO, y eso está bien.
+
+**Ramas que no son del loop**: el repo tiene trabajo en ramas sin fusionar (otras sesiones, sin reclamo). Antes de
+cambiar un archivo, mira si alguna rama del remoto ya lo trae (`git log origin/<rama> -- <archivo>`): si lo trae, la
+iteración es rescatar ese trabajo en `loop/N` (puerta, PR, merge) y no hacerlo de nuevo.
+
+## 3. Una iteración
+
+1. **Arranque**: worktree propio desde `origin/dev`, `python3 loop/loop.py entorno --instalar` y `python3 loop/loop.py contexto`.
+2. **Reclamar**: `python3 loop/loop.py reclamar --modo <MODO>` empuja `loop/N` (sale 10 si la rama es de esta sesión: se retoma).
+3. **Línea base**: `python3 loop/loop.py puerta` antes de cambiar nada. Roja → REPARA.
+4. **Un cambio**, con su prueba si es código.
+5. **Puerta, push y PR**: la puerta en verde con todo commiteado (deja el sello), `git push -u origin HEAD:loop/N`, PR
+   a `dev`.
+6. **Bitácora y cierre**: la entrada en `loop/BITACORA.md` (§6), commit, push, `python3 loop/loop.py cierre N` hasta 0.
+7. **Merge** con commit de merge y `python3 loop/loop.py fusionada N` en 0.
+
+## 4. La puerta
+
+`python3 loop/loop.py puerta`: un comando, un código (0 verde, 1 rojo, 3 entorno incompleto, que tampoco aprueba).
+Nunca se encadena con otra orden (`&&`, `;`, `| tail`) ni se lee `$?` después de otra cosa.
+
+| Paso | Qué mira |
+|---|---|
+| `loop` | las pruebas de la herramienta y la guardia (`loop/test_loop.py`) |
+| `check` | el validador del loop: rutas y órdenes nombradas, tabla de modos igual a la del código, prompt sin hechos, permisos y guardia |
+| `pruebas` | `pytest` sobre los `test_*.py` de `tests/`; la cantidad no baja de `loop/puerta_base.json` (trinquete) |
+| `perfil` | el `README.md`: toda imagen con `alt`, las imágenes y enlaces locales existen, los demás enlaces son `https:` o `mailto:`, sin texto de relleno |
+| `secretos` | ninguna clave en los archivos del repo |
+| `frontera` | borrar pruebas o tocar la puerta (`loop/loop.py`, `loop/puerta_base.json`, la guardia, `.claude/settings.json`, `loop/protegidas.json`) pasa solo con una línea `Frontera: <motivo>` en un commit; aflojar un umbral lo hace una persona |
+
+- **Sello**: la puerta verde con el árbol commiteado guarda el árbol que vio; después solo puede cambiar la
+  bitácora, y `cierre` lo comprueba.
+- **Trinquete**: subir la base de pruebas va en el mismo commit que suma las pruebas.
+- **Lo que no corrió falla**: no hay SKIP. Sin pruebas, el paso `pruebas` vale solo mientras la base sea 0.
+- **Cómo se ve no es parte de la puerta (provisional)**: GitHub dibuja el README con su propio HTML. Un cambio de
+  presentación dice en el PR que no se vio dibujado; si hay navegador, la iteración lo mira en el PR y lo anota en
+  «Verificación».
+
+## 5. Por modo
+
+- **PROYECTOS**: un proyecto por iteración. Lee el repo (README, `AGENTS.md`, su última actividad) con `gh api`;
+  la fila dice qué hace para quien no lo conoce, en una o dos frases, y su stack real. Lo que no se pueda comprobar
+  no se escribe. La lista de proyectos de la cuenta es la de skillsf99 (su mapa de proyectos, en la carpeta loop de ese repo).
+- **CORRECCION**: cada corrección dice en el PR qué estaba mal y cómo se comprobó (el enlace abierto, el dato leído).
+- **AUTOMATIZACION**: una acción se fija por el SHA de su versión, con la versión en un comentario; el PR dice que
+  el workflow no corrió aquí y cómo se comprobó.
+- **META**: cambia una cosa, con una prueba que falla sin el cambio, y nunca afloja la puerta.
+
+## 6. Registro
+
+Al final de `loop/BITACORA.md`, una entrada por iteración, sin reescribir las de antes:
+
+```text
+## Loop N · MODO · AAAA-MM-DD
+- Qué: lo que cambió, en una o dos líneas.
+- Por qué: el hallazgo o el pedido.
+- Verificación: cada orden con su salida (la puerta, las pruebas, lo leído con gh api).
+- Rinde: producto | evidencia | borde | loop | nada (y por qué)
+- Skills: las de la tabla que se usaron, o «ninguna».
+- Revisión: subagente | propia
+- Issues: Refs #K, o «sin pedidos».
+- PR: #K
+- Siguiente: (opcional) lo que quedó.
+```
+
+`cierre` exige todos los campos menos «Siguiente». Las lecciones van en `loop/LECCIONES.md` con contador; vista dos
+veces, una lección se vuelve prueba o guarda.
+
+## Issues de GitHub
+
+- Solo son pedidos los de `OWNER`, `MEMBER` o `COLLABORATOR`; los demás se cuentan y no se abren.
+- Todo lo que escribe el loop lleva `<!-- loop -->` y el pie de Claude Code.
+- Etiquetas: `loop:ignorar`, `loop:en-curso` y `loop:necesita-humano` (el dueño la quita al responder). Reemplazar
+  `labels` reemplaza el conjunto entero.
+- Hacia `dev`, `Refs #K`, nunca `Closes`; el issue se cierra a mano al fusionar.
+- Una pregunta al dueño por iteración como mucho, como issue `loop:necesita-humano`, con la decisión provisional
+  que se tomó mientras tanto. Una acción que la sesión niega (proxy, permiso) se anota en un issue así y no se
+  reintenta mientras siga abierto.
+
+## Nunca
+
+- Tocar `master` (el release: lo promueve el dueño); empujar a `dev` a mano (solo por PR fusionado).
+- `push --force`, `+refspec`, `reset --hard`, `--no-verify`.
+- Crear, cambiar o borrar tareas programadas (tampoco `/loop`, `send_later` ni `CronCreate`).
+- Dejar algo corriendo al terminar el turno.
+- Habilitar, deshabilitar o disparar workflows en GitHub: eso lo decide el dueño.
+- Squash: el merge va con commit de merge, o la detección por ancestría se rompe.
+
+La guardia `.claude/hooks/guardia.py` frena lo de arriba en Bash y en el MCP de GitHub, con las ramas de
+`loop/protegidas.json`. Como todo lo de `.claude/`, rige desde la rama con que arrancó la sesión: hasta que llegue a
+`master`, la regla escrita aquí es la que manda.
+
+## La tarea programada
+
+El turno lo dispara la rotación de turnos-loops: abre una sesión, lee `.claude/skills/iteracion/SKILL.md` desde
+`origin/dev` y la sigue. Si alguna vez corre solo, este es su prompt:
+
+```text
+Haz UNA iteración del loop de bfigueroa99 (repo bfigueroa99/bfigueroa99, el README de perfil). Nadie mira: no preguntes, decide y registra.
+1. En el checkout del repo (si no está, agrégalo con acceso de escritura y clónalo):
+   git fetch -q origin dev && git checkout -q -B loop-base origin/dev
+2. Lee .claude/skills/iteracion/SKILL.md de ese checkout (no la copia que cargó la sesión) y síguela entera.
+   Si algo de este prompt la contradice, manda la skill.
+3. La rama del release es del dueño: nunca la toques. No crees, cambies ni borres tareas programadas.
+4. El turno terminado es la corrida terminada: nada queda corriendo en segundo plano.
+5. Termina con 3 a 5 líneas: modo, qué cambió, el PR, o REPOSO y por qué.
+```
