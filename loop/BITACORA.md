@@ -224,3 +224,13 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Revisión: subagente general-purpose; con un parser GFM sigue siendo una lista de cuatro elementos y no se perdió texto.
 - Issues: ninguno.
 - PR: #36.
+
+## Loop 22 · PROYECTOS · 2026-12-23
+- Qué: el README muestra el escritorio del portafolio, de día y con la terminal abierta.
+- Por qué: era la única de las cuatro aplicaciones públicas sin captura.
+- Verificación: puerta VERDE; el sitio, compilado en local desde su `master`; el README, visto a 900 px claro y 390 px oscuro.
+- Rinde: producto
+- Skills: de turno, living-docs-governance (AGENTS.md dice de dónde sale la captura y cómo repetirla).
+- Revisión: subagente general-purpose; se corrigió la medida que daba AGENTS.md. Leyó completos README, AGENTS y fichas: sin más errores.
+- Issues: ninguno.
+- PR: #37.
