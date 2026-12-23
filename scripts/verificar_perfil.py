@@ -31,6 +31,7 @@ SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 CRON_RE = re.compile(r"""cron:\s*["']?([^"'\n#]+)""")
 USES_RE = re.compile(r"""^\s*-?\s*uses:\s*["']?([^"'\s#]+)""", re.MULTILINE)
 CONTRASTE_MINIMO = 4.5
+HEX_RE = re.compile(r"^#(?:[0-9a-fA-F]{3}){1,2}$")
 MD_LINK_RE = re.compile(r"\]\(([^)\s]+)")
 TITULO_RE = re.compile(r"^#{1,6}\s+(.+?)\s*#*$", re.MULTILINE)
 NO_ES_TEXTO_RE = re.compile(r"^(```|~~~).*?^\1|<!--.*?-->", re.MULTILINE | re.DOTALL)
@@ -160,13 +161,14 @@ def revisar_insignia(ruta: Path) -> list[str]:
     """Una insignia de shields.io: el fondo es su último <rect> y el texto hereda el color del grupo si no trae otro."""
     svg = ruta.read_text(encoding="utf-8")
     nombre = f"insignias/{ruta.name}"
-    fondos = re.findall(r'<rect\b[^>]*\bfill="(#[0-9a-fA-F]{3,6})"', svg)
-    grupo = re.search(r'<g\b[^>]*\bfill="(#[0-9a-fA-F]{3,6})"', svg)
+    fondos = re.findall(r'<rect\b[^>]*\bfill="([^"]*)"', svg)
+    grupo = re.search(r'<g\b[^>]*\bfill="([^"]*)"', svg)
     textos = re.findall(r"<text\b[^>]*>", svg)
-    if not (fondos and grupo and textos):
+    propio = re.search(r'\bfill="([^"]*)"', textos[-1]) if textos else None
+    texto = propio or grupo
+    if not (fondos and textos and texto and HEX_RE.match(fondos[-1]) and HEX_RE.match(texto.group(1))):
         return [f"{nombre}: no pude leer sus colores (¿no es de shields.io, estilo flat-square?)"]
-    propio = re.search(r'\bfill="(#[0-9a-fA-F]{3,6})"', textos[-1])
-    color = (propio or grupo).group(1)
+    color = texto.group(1)
     razon = contraste(fondos[-1], color)
     if razon < CONTRASTE_MINIMO:
         return [f"{nombre}: el texto {color} contrasta {razon:.2f} a 1 con {fondos[-1]}; hace falta {CONTRASTE_MINIMO}"]

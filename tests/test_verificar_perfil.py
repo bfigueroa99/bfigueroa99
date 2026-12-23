@@ -154,6 +154,15 @@ class PruebasInsignias(RepoTemporal):
         (self.raiz / "insignias").mkdir()
         self.escribir("insignias/a.svg", "<svg></svg>")
         self.assertIn("no pude leer", vp.revisar_insignia(self.raiz / "insignias" / "a.svg")[0])
+        # Un color con nombre no se mide: no puede pasar por el gris del primer <rect>.
+        self.assertIn("no pude leer", vp.revisar_insignia(self.insignia("tomato"))[0])
+
+    def test_la_revision_completa_mira_las_insignias(self):
+        self.escribir("README.md", "# A")
+        self.insignia("#777777")  # 4,48 a 1: apenas bajo el mínimo
+        self.assertEqual(len(vp.revisar(self.raiz)), 1)
+        self.insignia("#767676")  # 4,54 a 1
+        self.assertEqual(vp.revisar(self.raiz), [])
 
 
 class PruebasWorkflow(RepoTemporal):

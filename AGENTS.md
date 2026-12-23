@@ -15,7 +15,7 @@ El README de perfil de GitHub de Benjamin (`README.md`, con `banner.jpg`). Todo 
 - **Puerta**: `python3 loop/loop.py puerta`, antes de cada PR. Un comando, un código: 0 verde. Revisa el README
   (imágenes con `alt`, enlaces), las pruebas de `tests/` y la propia herramienta.
 - **Sin el loop**: `python3 scripts/verificar_perfil.py` revisa el README y las fichas (imágenes con `alt` y presentes,
-  enlaces `https`/`mailto`/locales, anclas, que ninguna ficha quede suelta) y los workflows (cron, acciones fijadas
+  enlaces `https`/`mailto`/locales, anclas, que ninguna ficha quede suelta), el contraste de las insignias y los workflows (cron, acciones fijadas
   por SHA, `permissions:`). Sus pruebas están en `tests/` (`python3 -m pytest -q tests`); solo usa la biblioteca estándar.
 
 <!-- skillsf99:enlace -->
