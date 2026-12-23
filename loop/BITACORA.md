@@ -203,3 +203,14 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Revisión: subagente general-purpose; sin falsos positivos. Otras formas de la misma URL (`?tab=readme-ov-file`, mayúsculas) no se miran: ningún enlace las usa.
 - Issues: ninguno.
 - PR: #34.
+
+## Loop 20 · PROYECTOS · 2026-12-23
+- Qué: el README muestra los consejos de R6 Replay Lab, dice que la captura usa datos inventados y enlaza al repositorio.
+- Por qué: era la aplicación más difícil de imaginar por su descripción; los loops 14 y 18 hicieron lo mismo con GraphBranch y Políglota.
+- Verificación: puerta VERDE; la app, levantada en local desde `main` con su `seed_demo`; el README, visto a 900 px claro y 390 px oscuro.
+- Rinde: producto
+- Skills: de turno, plain-language (la frase visible sobre los datos inventados; antes solo lo decía el alt).
+- Revisión: subagente general-purpose, recalculó las cifras de la captura. Se corrigió el alt, que hablaba de rondas y omitía un consejo. La app redondea el mismo 92,5 a 92 y a 93: es de aquel repo.
+- Issues: ninguno.
+- PR: #35.
+- Siguiente: el portafolio es la única aplicación pública sin captura.
