@@ -185,6 +185,28 @@ class ModosSecos(unittest.TestCase):
         with mock.patch.dict(os.environ, ENV_GIT):
             return loop.modos_secos(self.w)
 
+    def fusiona(self, rama, asunto, adentro):
+        g(self.w, "checkout", "-q", "-B", rama)
+        g(self.w, "commit", "-q", "--allow-empty", "-m", adentro)
+        g(self.w, "checkout", "-q", "-B", "dev", "origin/dev")
+        g(self.w, "merge", "-q", "--no-ff", "-m", asunto, rama)
+        g(self.w, "push", "-q", "origin", "HEAD:dev")
+        g(self.w, "fetch", "-q", "origin")
+
+    def ajenos(self, n):
+        with mock.patch.dict(os.environ, ENV_GIT):
+            return loop.cambios_ajenos_desde(n, self.w)
+
+    def test_los_commits_de_una_rama_del_loop_no_son_ajenos(self):
+        self.secos()
+        self.fusiona("otra", "Merge pull request #1 from yo/otra", "Rescata la portada")
+        self.fusiona("loop/1", "Loop 1 · PROYECTOS: suma X (#2)", "Suma X al README")
+        self.fusiona("loop/2", "Merge pull request #3 from yo/loop/2", "Corrige un alt")
+        self.assertFalse(self.ajenos(1))  # lo ajeno llegó antes, aunque fuera el mismo día
+        self.fusiona("otra2", "Merge pull request #4 from yo/otra2", "Cambia la portada")
+        self.assertTrue(self.ajenos(1))
+        self.assertTrue(self.ajenos(9))
+
     def test_sin_workflows_ni_lecciones_repetidas(self):
         self.assertEqual(set(self.secos()), {"AUTOMATIZACION", "META"})
 
