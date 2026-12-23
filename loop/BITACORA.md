@@ -244,3 +244,14 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Revisión: subagente general-purpose del loop 22, que leyó completos README, AGENTS y fichas; no cambió nada después.
 - Issues: ninguno.
 - PR: #38.
+
+## Loop 24 · PROYECTOS · 2026-12-23
+- Qué: lo que el perfil dice de cada proyecto coincide con los repos de hoy; nada que cambiar.
+- Por qué: tocaba PROYECTOS por deuda.
+- Verificación: puerta VERDE; leídos los README de GraphBranch, Políglota, R6 Replay Lab, supermcp y skillsf99: ninguno cambió desde que se escribió su texto. supermcp mantiene 306 herramientas y skillsf99 pasa de 700 skills.
+- Rinde: nada
+- Skills: de turno, on-page-seo (títulos, alt y nombres de archivo: nada que cambiar).
+- Revisión: subagente general-purpose del loop 22, sin errores en README, AGENTS y fichas; no cambió nada después.
+- Issues: ninguno.
+- PR: #39.
+- Siguiente: decide el dueño: si suma `ciencias_computacionales` y Loft (`messager-pidge`), los dos públicos, y si agrega cargo, fechas y formación.
