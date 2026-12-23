@@ -16,7 +16,8 @@ servidores MCP, APIs, bases de datos, archivos y el navegador. Si uno se cae, lo
 
 ## En cifras
 
-Con 306 herramientas de 16 servidores, el listado que ve el modelo baja de 287 KB a 1,7 KB.
+Con 306 herramientas de 16 servidores, la lista completa pesa 287 KB. El modelo recibe 1,7 KB y busca la que necesita, así
+que le queda más espacio para la tarea.
 
 ## Hecho con
 

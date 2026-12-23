@@ -109,3 +109,14 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Issues: sin pedidos
 - PR: #25
 - Siguiente: el portafolio (`src/datos.js`) todavía dice Django; se corrige en su repo.
+
+## Loop 11 · CORRECCION · 2026-12-23
+- Qué: supermcp y skillsf99 explican primero qué es MCP y qué es una skill; la cifra de supermcp dice qué se gana.
+- Por qué: las dos primeras entradas partían con palabras que solo conoce quien ya usa agentes.
+- Verificación: puerta VERDE; definiciones de `src/datos.js` del Portafolio; cifras del README de supermcp y de `skills/` de skillsf99.
+- Rinde: producto
+- Skills: brand-voice (de turno: las definiciones salen de lo que el dueño ya publicó), revision-adversaria.
+- Revisión: subagente (listo con reservas: la cifra no se entendía y no todas las skills tienen licencia; corregidos)
+- Issues: sin pedidos
+- PR: #26
+- Siguiente: FastAPI no aparece en «Sobre mí» ni en «Tecnologías», y es lo que usa Brunell.io.
