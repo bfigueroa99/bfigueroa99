@@ -23,9 +23,8 @@ herramientas para que los agentes de IA trabajen con orden y sin sorpresas.
 
 ## Proyectos
 
-Todo, con su ficha y una terminal para recorrerlo, está en mi
-[portafolio](https://portafolio-f99-s-projects.vercel.app): un escritorio sobre la cordillera de Santiago que cambia
-con la hora.
+También los puedes recorrer en mi [portafolio](https://portafolio-f99-s-projects.vercel.app): un escritorio con su
+terminal, sobre la cordillera de Santiago, que cambia con la hora.
 
 - [**supermcp**](proyectos/supermcp.md) · 🔒 código privado · <sub>Python · FastMCP</sub><br />
   Un servidor MCP que junta detrás de uno solo las herramientas de otros servidores, APIs, bases de datos y el
@@ -37,12 +36,15 @@ con la hora.
 - [**Portafolio**](https://github.com/bfigueroa99/Portafolio) · código público · <sub>React · Vite · SVG</sub><br />
   Mi sitio: un escritorio Linux, al estilo de GNOME, con ventanas, dock y terminal sobre una escena de Santiago
   dibujada en SVG, con la luz de la hora real.
+- [**GraphBranch**](https://github.com/bfigueroa99/GraphBranch) · código público · <sub>JavaScript · Three.js · D3 · Electron</sub><br />
+  Las ramas de un repositorio de GitHub, GitLab, Codeberg o Bitbucket dibujadas en vivo, en 3D o en 2D, con avisos de
+  cada commit, pull request y release.
 - [**Brunell.io**](proyectos/brunell.md) · 🔒 código privado, trabajo en la empresa · <sub>Django · YOLO</sub><br />
   Analítica de video con IA: un backend de eventos, detección en vivo y un panel de reportes.
 - [**Media Master**](proyectos/media-master.md) · 🔒 código privado, proyecto de tesis · <sub>Django · React</sub><br />
   Un juego para aprender a distinguir noticias reales de falsas.
 
-<sub>Con 🔒, el nombre abre una ficha con qué hace y con qué está hecho; el del portafolio, su repositorio.</sub>
+<sub>Con 🔒, el nombre abre una ficha con qué hace y con qué está hecho; sin él, el repositorio.</sub>
 
 ## Tecnologías
 
