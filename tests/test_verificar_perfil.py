@@ -132,6 +132,30 @@ class PruebasFichas(RepoTemporal):
         self.assertEqual(vp.revisar(self.raiz), ["proyectos/b.md: el README no enlaza esta ficha"])
 
 
+class PruebasInsignias(RepoTemporal):
+    def insignia(self, fondo, texto=""):
+        (self.raiz / "insignias").mkdir(exist_ok=True)
+        return self.escribir("insignias/a.svg", f'<svg><g><rect width="0" fill="#555"/><rect fill="{fondo}"/></g>'
+                                                f'<g fill="#fff"><text x="1"{texto}>A</text></g></svg>')
+
+    def test_contraste_de_referencia(self):
+        self.assertAlmostEqual(vp.contraste("#000", "#ffffff"), 21)
+        self.assertAlmostEqual(vp.contraste("#767676", "#fff"), 4.54, places=2)
+
+    def test_texto_que_no_se_lee(self):
+        # El naranjo de Git con texto blanco: 3,56 a 1.
+        self.assertIn("contrasta 3.56", vp.revisar_insignia(self.insignia("#f05032"))[0])
+
+    def test_texto_con_su_propio_color(self):
+        self.assertEqual(vp.revisar_insignia(self.insignia("#f7df1e", ' fill="#333"')), [])
+        self.assertEqual(len(vp.revisar_insignia(self.insignia("#f7df1e"))), 1)
+
+    def test_insignia_que_no_se_puede_leer(self):
+        (self.raiz / "insignias").mkdir()
+        self.escribir("insignias/a.svg", "<svg></svg>")
+        self.assertIn("no pude leer", vp.revisar_insignia(self.raiz / "insignias" / "a.svg")[0])
+
+
 class PruebasWorkflow(RepoTemporal):
     def test_workflow_correcto(self):
         self.assertEqual(vp.revisar_workflow(self.escribir(".github/workflows/a.yml", WF_BIEN)), [])

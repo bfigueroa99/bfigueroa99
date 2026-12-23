@@ -12,6 +12,8 @@ README.md y las fichas de proyectos/*.md:
   - toda «#ancla» de este repo tiene su encabezado;
   - toda ficha de proyectos/ está enlazada desde el README;
   - los enlaces y fuentes son https:, mailto: o relativos (nada de http: plano).
+insignias/*.svg:
+  - el texto contrasta con su fondo al menos 4,5 a 1 (WCAG 1.4.3).
 .github/workflows/*.yml:
   - ningún cron corre cada minuto (campo de minutos "*" o "*/1");
   - toda acción externa (`uses:`) está fijada por un SHA de commit de 40 caracteres;
@@ -28,6 +30,7 @@ from urllib.parse import unquote
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 CRON_RE = re.compile(r"""cron:\s*["']?([^"'\n#]+)""")
 USES_RE = re.compile(r"""^\s*-?\s*uses:\s*["']?([^"'\s#]+)""", re.MULTILINE)
+CONTRASTE_MINIMO = 4.5
 MD_LINK_RE = re.compile(r"\]\(([^)\s]+)")
 TITULO_RE = re.compile(r"^#{1,6}\s+(.+?)\s*#*$", re.MULTILINE)
 NO_ES_TEXTO_RE = re.compile(r"^(```|~~~).*?^\1|<!--.*?-->", re.MULTILINE | re.DOTALL)
@@ -139,6 +142,37 @@ def revisar_fichas(raiz: Path) -> list[str]:
     return errores
 
 
+def _luminancia(color: str) -> float:
+    h = color.lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    canales = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    r, g, b = (c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in canales)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contraste(uno: str, otro: str) -> float:
+    claro, oscuro = sorted((_luminancia(uno), _luminancia(otro)), reverse=True)
+    return (claro + 0.05) / (oscuro + 0.05)
+
+
+def revisar_insignia(ruta: Path) -> list[str]:
+    """Una insignia de shields.io: el fondo es su último <rect> y el texto hereda el color del grupo si no trae otro."""
+    svg = ruta.read_text(encoding="utf-8")
+    nombre = f"insignias/{ruta.name}"
+    fondos = re.findall(r'<rect\b[^>]*\bfill="(#[0-9a-fA-F]{3,6})"', svg)
+    grupo = re.search(r'<g\b[^>]*\bfill="(#[0-9a-fA-F]{3,6})"', svg)
+    textos = re.findall(r"<text\b[^>]*>", svg)
+    if not (fondos and grupo and textos):
+        return [f"{nombre}: no pude leer sus colores (¿no es de shields.io, estilo flat-square?)"]
+    propio = re.search(r'\bfill="(#[0-9a-fA-F]{3,6})"', textos[-1])
+    color = (propio or grupo).group(1)
+    razon = contraste(fondos[-1], color)
+    if razon < CONTRASTE_MINIMO:
+        return [f"{nombre}: el texto {color} contrasta {razon:.2f} a 1 con {fondos[-1]}; hace falta {CONTRASTE_MINIMO}"]
+    return []
+
+
 def revisar_workflow(ruta: Path) -> list[str]:
     texto = ruta.read_text(encoding="utf-8")
     nombre = ruta.as_posix()
@@ -160,6 +194,8 @@ def revisar_workflow(ruta: Path) -> list[str]:
 
 def revisar(raiz: Path) -> list[str]:
     errores = revisar_readme(raiz) + revisar_fichas(raiz)
+    for insignia in sorted((raiz / "insignias").glob("*.svg")):
+        errores += revisar_insignia(insignia)
     for wf in sorted((raiz / ".github" / "workflows").glob("*.y*ml")):
         errores += revisar_workflow(wf)
     return errores
