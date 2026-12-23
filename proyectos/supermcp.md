@@ -11,8 +11,8 @@ servidores MCP, APIs, bases de datos, archivos y el navegador. Si uno se cae, lo
 - **Por defecto, nada escribe sin aprobación.** Leer pasa; escribir o borrar pregunta antes.
 - **Una herramienta que cambia después de aprobada queda bloqueada.**
 - **Las claves de su configuración no llegan al modelo**, y cada llamada queda en una bitácora.
-- **El modelo no recibe el listado entero**: busca la herramienta que necesita o encadena varias en un script de Python,
-  que corre aislado, sin archivos ni red.
+- **El modelo no recibe el listado entero**: busca la herramienta que necesita. En otro modo puede encadenar varias en un
+  script de Python, que corre aislado, sin archivos ni red.
 
 ## En cifras
 
@@ -27,4 +27,4 @@ Python, FastMCP, el sandbox Monty y uv.
 
 El código es privado, pero te lo puedo mostrar: [pide una demo de supermcp](mailto:bfigueroa@miuandes.cl?subject=Demo%20de%20supermcp).
 
-[Volver a los proyectos](../README.md#proyectos)
+[Volver a los proyectos](https://github.com/bfigueroa99#proyectos)

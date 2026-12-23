@@ -1,15 +1,15 @@
 <!-- Fuente: la ficha pública del portafolio (src/datos.js). Si cambia, se corrige aquí. -->
 # Media Master
 
-¿Real o falsa? Un juego para aprender a leer noticias. Proyecto de tesis. 🔒 El código no es público.
+Un juego para aprender a distinguir noticias reales de falsas. Proyecto de tesis. 🔒 El código no es público.
 
 ## Qué hace
 
-Mi tesis: un juego de alfabetización mediática. Los jugadores reciben noticias y las
-clasifican como reales o falsas. La aplicación permite crear, gestionar y jugar las partidas.
+Cada jugador recibe noticias y decide si son reales o falsas. En la misma aplicación se crean, se gestionan y se juegan
+las partidas.
 
 ## Hecho con
 
 Django y React.
 
-[Volver a los proyectos](../README.md#proyectos)
+[Volver a los proyectos](https://github.com/bfigueroa99#proyectos)

@@ -12,4 +12,4 @@ convierte en datos y un panel de reportes muestra qué pasó y cuándo.
 
 Python, FastAPI, YOLO y PostgreSQL.
 
-[Volver a los proyectos](../README.md#proyectos)
+[Volver a los proyectos](https://github.com/bfigueroa99#proyectos)
