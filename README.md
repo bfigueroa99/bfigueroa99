@@ -63,6 +63,8 @@ su nombre abre una ficha con qué hacen y con qué están hechos. Los demás abr
   Mi sitio: un escritorio Linux, al estilo de GNOME, con ventanas, dock y terminal sobre una escena de Santiago
   dibujada en SVG, con la luz de la hora real.
 
+  <a href="https://github.com/bfigueroa99/Portafolio"><img alt="El portafolio a las 13:00: ventanas y una terminal con la lista de comandos, sobre la cordillera y los edificios de Santiago de día" src="capturas/portafolio-escritorio.webp" width="480" /></a>
+
 ### Trabajo y tesis
 
 - [**Brunell.io**](proyectos/brunell.md) · 🔒 código privado, trabajo en la empresa · <sub>Python · FastAPI · YOLO · PostgreSQL</sub><br />
