@@ -46,3 +46,13 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Issues: sin pedidos
 - PR: #19
 - Siguiente: falta R6 Replay Lab, también público.
+
+## Loop 5 · CORRECCION · 2026-12-23
+- Qué: `scripts/verificar_perfil.py` revisa también las fichas de `proyectos/`, las anclas y que cada ficha esté enlazada; `AGENTS.md` dice qué son las fichas.
+- Por qué: un enlace roto en una ficha pasaba en verde (lo mostró la revisión del loop 1).
+- Verificación: puerta VERDE con 19 pruebas (eran 12); tres de las nuevas se vieron fallar sin el código.
+- Rinde: borde (el perfil se ve igual; evita que un enlace roto llegue)
+- Skills: living-docs-governance (de turno: las fichas no tenían dueño ni fuente escrita en `AGENTS.md`), revision-adversaria.
+- Revisión: subagente (listo con reservas: falsos positivos con formas normales de enlazar; corregidos con prueba)
+- Issues: sin pedidos
+- PR: #20
