@@ -346,9 +346,20 @@ def sesion_actual() -> str:
     return os.environ.get("LOOP_SESION") or os.environ.get("CLAUDE_CODE_SESSION_ID") or ""
 
 
-def cambios_ajenos_desde(fecha: str, cwd: Path | None = None) -> bool:
-    r = git("log", "--format=%s", f"--since={fecha}T00:00:00Z", f"origin/{INTEGRACION}", cwd=cwd)
-    return any(not es_del_loop(s) for s in r.stdout.splitlines())
+def cambios_ajenos_desde(n: int, cwd: Path | None = None) -> bool:
+    """¿Llegó a dev algo ajeno al loop después de fusionar la iteración n?
+
+    Se mira solo lo que llegó a dev (`--first-parent`), no los commits de adentro de cada rama: los de una loop/N
+    llevan el asunto de su cambio, y contarlos como ajenos no dejaba descansar al loop. Sin encontrar la n, hasta el
+    comienzo.
+    """
+    r = git("log", "--first-parent", "--format=%s", f"origin/{INTEGRACION}", cwd=cwd)
+    for asunto in r.stdout.splitlines():
+        if not es_del_loop(asunto):
+            return True
+        if re.search(rf"^(Loop |Merge .*\bloop/){n}\b", asunto):
+            return False
+    return True
 
 
 def es_del_loop(asunto: str) -> bool:
@@ -364,7 +375,7 @@ def calcular_turno(a) -> tuple[str, str, list[str]]:
     if issues is None:
         avisos.append(f"issues: no comprobado ({err})")
         issues = []
-    ajenos = cambios_ajenos_desde(ents[-2]["fecha"]) if len(ents) >= 2 else True
+    ajenos = cambios_ajenos_desde(ents[-2]["n"]) if len(ents) >= 2 else True
     ajenas, err = trabajo_ajeno()
     if err:
         avisos.append(f"trabajo ajeno: {err}")
