@@ -14,7 +14,8 @@ El README de perfil de GitHub de Benjamin (`README.md`, con `banner.jpg`). Todo 
   `docs/captura-3d.png` (solo el grafo, para que en un teléfono se distingan las ramas), con datos ficticios. La de
   Políglota es un recorte de su inicio, con la app levantada sin backend (`npm run dev`) en una ventana de 1000 px. La de R6
   Replay Lab es su página Coach, con los datos inventados de `manage.py seed_demo` en una ventana de 720 px. La del
-  portafolio, de 1200 × 750 px, es su build de `master` con el reloj fijo a las 13:00 y `help` en la terminal.
+  portafolio es su build de `master` en una ventana de 1200 × 750 px, reducida a 960 × 600, con el reloj fijo a las
+  13:00 y `help` en la terminal.
 - **El loop**: `LOOP.md` (protocolo, directiva y lo que no se toca) y `.claude/skills/iteracion/SKILL.md`
   (`/iteracion`). Su herramienta es `loop/loop.py`; la bitácora, `loop/BITACORA.md` (se lee por la cola).
 - **Puerta**: `python3 loop/loop.py puerta`, antes de cada PR. Un comando, un código: 0 verde. Revisa el README
