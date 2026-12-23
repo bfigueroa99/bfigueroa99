@@ -10,7 +10,7 @@ servidores MCP, APIs, bases de datos, archivos y el navegador. Si uno se cae, lo
 
 - **Por defecto, nada escribe sin aprobación.** Leer pasa; escribir o borrar pregunta antes.
 - **Una herramienta que cambia después de aprobada queda bloqueada.**
-- **Los secretos no llegan al modelo**, y cada llamada queda en una bitácora.
+- **Las claves de su configuración no llegan al modelo**, y cada llamada queda en una bitácora.
 - **El modelo no recibe el listado entero**: busca la herramienta que necesita o encadena varias en un script de Python,
   que corre aislado, sin archivos ni red.
 
