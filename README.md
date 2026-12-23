@@ -27,22 +27,22 @@ Todo, con su ficha y una terminal para recorrerlo, está en mi
 [portafolio](https://portafolio-f99-s-projects.vercel.app): un escritorio sobre la cordillera de Santiago que cambia
 con la hora.
 
-- **supermcp** · 🔒 repositorio privado · <sub>Python · FastMCP</sub><br />
+- [**supermcp**](proyectos/supermcp.md) · 🔒 código privado · <sub>Python · FastMCP</sub><br />
   Un servidor MCP que junta detrás de uno solo las herramientas de otros servidores, APIs, bases de datos y el
   navegador. Nada escribe sin aprobación y los secretos no salen nunca. Con 306 herramientas de 16 servidores, el
   listado que ve el modelo baja de 287 KB a 1,7 KB.
-- **skillsf99** · 🔒 repositorio privado · <sub>Python · Agent Skills</sub><br />
+- [**skillsf99**](proyectos/skillsf99.md) · 🔒 código privado · <sub>Python · Agent Skills</sub><br />
   Más de 600 skills para Claude Code y Codex en un catálogo por áreas, cada una con su procedencia: origen fijado,
   licencia y sha256. Un loop de agentes lo mantiene.
-- [**Portafolio**](https://github.com/bfigueroa99/Portafolio) · <sub>React · Vite · SVG</sub><br />
+- [**Portafolio**](https://github.com/bfigueroa99/Portafolio) · código público · <sub>React · Vite · SVG</sub><br />
   Mi sitio: un escritorio Linux, al estilo de GNOME, con ventanas, dock y terminal sobre una escena de Santiago
   dibujada en SVG, con la luz de la hora real.
-- **Brunell.io** · 🔒 trabajo en la empresa · <sub>Django · YOLO</sub><br />
+- [**Brunell.io**](proyectos/brunell.md) · 🔒 código privado, trabajo en la empresa · <sub>Django · YOLO</sub><br />
   Analítica de video con IA: un backend de eventos, detección en vivo y un panel de reportes.
-- **Media Master** · 🔒 proyecto de tesis · <sub>Django · React</sub><br />
+- [**Media Master**](proyectos/media-master.md) · 🔒 código privado, proyecto de tesis · <sub>Django · React</sub><br />
   Un juego para aprender a distinguir noticias reales de falsas.
 
-<sub>🔒 El código no es público. El del portafolio sí: su nombre enlaza al repositorio.</sub>
+<sub>Con 🔒, el nombre abre una ficha con qué hace y con qué está hecho; el del portafolio, su repositorio.</sub>
 
 ## Tecnologías
 
