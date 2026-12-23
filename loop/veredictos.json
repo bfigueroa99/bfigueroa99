@@ -1,0 +1,7 @@
+{
+  "claude/loop5-2026-12-11": {
+    "sha": "4eb6b7f9e83b198384865d54de105758dc8486f4",
+    "veredicto": "RECUPERADO",
+    "motivo": "scripts/verificar_perfil.py y sus pruebas llegaron a dev con el #11 (2026-12-22); snake.yml y sus notas no se traen: el dueño pidió borrarlo (#6)"
+  }
+}

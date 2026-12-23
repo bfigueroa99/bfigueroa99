@@ -106,6 +106,36 @@ class Turno(unittest.TestCase):
         # AUTOMATIZACION y META nunca: deuda (3+4)*1 = 7 (gana la primera); CORRECCION: 1 × 2 = 2; PROYECTOS: 0
         self.assertEqual(loop.elegir_modo(ents, [], [], True)[0], "AUTOMATIZACION")
 
+    def test_trabajo_ajeno_va_despues_de_las_ramas_propias_y_antes_que_los_pedidos(self):
+        modo, motivo = loop.elegir_modo([], [], [{"number": 6, "title": "t"}], True, ["rama claude/loop5 sin PR"])
+        self.assertEqual(modo, "INTEGRA")
+        self.assertIn("claude/loop5", motivo)
+        self.assertEqual(loop.elegir_modo([], ["loop/2"], [], True, ["rama claude/loop5 sin PR"])[0], "RAMAS")
+
+    def test_clasificar_ajenas(self):
+        prs = [
+            {"number": 1, "state": "closed", "base": {"ref": "master"}, "head": {"ref": "ccr-banner", "sha": "a1"}},
+            {"number": 5, "state": "closed", "base": {"ref": "dev"}, "head": {"ref": "claude/nifty", "sha": "b1"}},
+            {"number": 8, "state": "open", "base": {"ref": "dev"}, "head": {"ref": "claude/abierta", "sha": "k1"}},
+            {"number": 9, "state": "open", "base": {"ref": "dev"}, "head": {"ref": "loop/4", "sha": "c1"}},
+        ]
+        ramas = [("dev", "d0"), ("master", "m0"), ("ccr-banner", "a2"), ("claude/nifty", "b1"), ("claude/abierta", "k1"),
+                 ("claude/loop5", "e1"), ("claude/vieja", "f1"), ("claude/juzgada", "g1"), ("loop/4", "c1")]
+        veredictos = {"claude/juzgada": {"sha": "g1", "veredicto": "MUERTO", "motivo": "superada"}}
+        res = loop.clasificar_ajenas(ramas, prs, veredictos, ["master", "dev"], {"claude/vieja", "ccr-banner"})
+        self.assertEqual(res, ["PR #8 (claude/abierta)", "rama claude/loop5 sin PR"])
+
+    def test_un_modo_seco_no_se_elige_por_deuda(self):
+        secos = {"PROYECTOS": "x", "META": "y"}
+        self.assertEqual(loop.elegir_modo([], [], [], True, [], secos)[0], "CORRECCION")
+        ents = [entrada(1, "PROYECTOS"), entrada(2, "CORRECCION"), entrada(3, "PROYECTOS")]
+        self.assertEqual(loop.elegir_modo(ents, [], [], True, [], {"AUTOMATIZACION": "sin workflows"})[0], "META")
+
+    def test_todos_secos_es_reposo_y_un_pedido_igual_corre(self):
+        todos = {m: "x" for m in loop.MODOS}
+        self.assertEqual(loop.elegir_modo([], [], [], True, [], todos)[0], "REPOSO")
+        self.assertEqual(loop.elegir_modo([], [], [{"number": 6, "title": "t"}], True, [], todos)[0], "PEDIDO")
+
     def test_reposo_tras_dos_sin_valor_y_sin_cambios(self):
         ents = [entrada(1, "PROYECTOS", rinde="nada"), entrada(2, "CORRECCION", rinde="loop")]
         self.assertEqual(loop.elegir_modo(ents, [], [], False)[0], "REPOSO")
@@ -128,6 +158,73 @@ class Turno(unittest.TestCase):
             {"number": 4, "title": "d", "author_association": "OWNER", "labels": []},
         ]
         self.assertEqual([i["number"] for i in loop.pedidos_abiertos(issues)], [4, 5])
+
+
+class ModosSecos(unittest.TestCase):
+    """La fuente de cada modo se lee de origin/dev: sin ella, la deuda no lo elige (LOOP.md §2)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        t = Path(self.tmp.name)
+        remoto = t / "r.git"
+        g(t, "init", "-q", "--bare", "-b", "dev", str(remoto))
+        self.w = t / "w"
+        g(t, "clone", "-q", str(remoto), str(self.w))
+        (self.w / "loop").mkdir()
+        (self.w / "loop/LECCIONES.md").write_text("# Lecciones\n\nL-1 · visto 1 · algo → regla · ev\n")
+        (self.w / "README.md").write_text("perfil\n")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def secos(self):
+        g(self.w, "add", "-A")
+        g(self.w, "commit", "-q", "--allow-empty", "-m", "estado")
+        g(self.w, "push", "-q", "origin", "HEAD:dev")
+        g(self.w, "fetch", "-q", "origin")
+        with mock.patch.dict(os.environ, ENV_GIT):
+            return loop.modos_secos(self.w)
+
+    def fusiona(self, rama, asunto, adentro):
+        g(self.w, "checkout", "-q", "-B", rama)
+        g(self.w, "commit", "-q", "--allow-empty", "-m", adentro)
+        g(self.w, "checkout", "-q", "-B", "dev", "origin/dev")
+        g(self.w, "merge", "-q", "--no-ff", "-m", asunto, rama)
+        g(self.w, "push", "-q", "origin", "HEAD:dev")
+        g(self.w, "fetch", "-q", "origin")
+
+    def ajenos(self, n):
+        with mock.patch.dict(os.environ, ENV_GIT):
+            return loop.cambios_ajenos_desde(n, self.w)
+
+    def test_los_commits_de_una_rama_del_loop_no_son_ajenos(self):
+        self.secos()
+        self.fusiona("otra", "Merge pull request #1 from yo/otra", "Rescata la portada")
+        self.fusiona("loop/1", "Loop 1 · PROYECTOS: suma X (#2)", "Suma X al README")
+        self.fusiona("loop/2", "Merge pull request #3 from yo/loop/2", "Corrige un alt")
+        self.assertFalse(self.ajenos(1))  # lo ajeno llegó antes, aunque fuera el mismo día
+        self.fusiona("otra2", "Merge pull request #4 from yo/otra2", "Cambia la portada")
+        self.assertTrue(self.ajenos(1))
+        self.assertTrue(self.ajenos(9))
+
+    def test_sin_workflows_ni_lecciones_repetidas(self):
+        self.assertEqual(set(self.secos()), {"AUTOMATIZACION", "META"})
+
+    def test_un_workflow_le_da_fuente_a_automatizacion(self):
+        (self.w / ".github/workflows").mkdir(parents=True)
+        (self.w / ".github/workflows/ci.yml").write_text("on: push\n")
+        self.assertNotIn("AUTOMATIZACION", self.secos())
+
+    def test_una_leccion_vista_dos_veces_le_da_fuente_a_meta_hasta_que_es_guarda(self):
+        leccion = "\nL-2 · visto 2 · el turno repitió\nun modo → regla · ev\n"
+        (self.w / "loop/LECCIONES.md").write_text("# Lecciones\n" + leccion)
+        self.assertNotIn("META", self.secos())
+        (self.w / "loop/LECCIONES.md").write_text("# Lecciones\n" + leccion.replace("ev\n", "ev · ya es guarda\n"))
+        self.assertIn("META", self.secos())
+
+    def test_lo_que_no_se_pudo_leer_no_es_seco(self):
+        with mock.patch.dict(os.environ, ENV_GIT):
+            self.assertEqual(loop.modos_secos(self.w), {})  # sin origin/dev todavía
 
 
 class Validador(unittest.TestCase):
@@ -227,6 +324,22 @@ class Reclamar(unittest.TestCase):
         self.assertEqual(len(vigente["vigentes"]), 1)
         self.assertEqual(vigente["varadas"], [])
         self.assertEqual(vencida["varadas"], ["loop/1"])
+
+    def test_un_clon_de_una_sola_rama_ve_las_ramas_del_loop(self):
+        # `git clone --depth 1` deja remote.origin.fetch solo para su rama: ni `git fetch origin` ni
+        # `git fetch origin dev` traen dev ni loop/N. Sin el refspec explícito, «c» volvía a tomar loop/1, el push
+        # chocaba tres veces y salía Ocupada.
+        self.assertEqual(self.reclamar(self.a, "s-a"), (0, "loop/1"))
+        g(self.a, "push", "-q", "origin", "HEAD:master")
+        c = Path(self.tmp.name) / "c"
+        g(Path(self.tmp.name), "clone", "-q", "--single-branch", "-b", "master", str(self.remoto), str(c))
+        g(c, "fetch", "-q", "origin", "dev")
+        self.assertIsNone(loop.ref("origin/dev", c))  # así llega el clon de la sesión
+        self.assertEqual(self.reclamar(c, "s-c"), (0, "loop/2"))
+        with mock.patch.dict(os.environ, ENV_GIT):
+            loop.traer(c)
+        self.assertEqual([r for _, r, _ in loop.ramas_loop(c)], ["loop/1", "loop/2"])
+        self.assertIsNotNone(loop.ref("origin/dev", c))
 
     def test_sin_sesion_no_reclama(self):
         a = argparse.Namespace(modo="CORRECCION", repo=str(self.a), ahora=AHORA)

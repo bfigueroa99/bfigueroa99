@@ -24,6 +24,9 @@ RELEASE = "master"
 DUENO_REPO = "bfigueroa99/bfigueroa99"
 BITACORA = "loop/BITACORA.md"
 BASE_PUERTA = "loop/puerta_base.json"
+VEREDICTOS = "loop/veredictos.json"
+PROTEGIDAS = "loop/protegidas.json"
+LECCIONES = "loop/LECCIONES.md"
 VENCE_H = 6  # un reclamo vence antes del disparo siguiente que podría tomar el proyecto (la rotación da por perdida una corrida a las 6 h)
 
 # La tabla de modos. LOOP.md §2 la repite y `check` comprueba que digan lo mismo.
@@ -33,7 +36,7 @@ MODOS = {
     "AUTOMATIZACION": 1,  # los workflows de .github/ (snake.yml) y sus comprobaciones
     "META": 1,            # el propio loop
 }
-ESPECIALES = ("REPARA", "RAMAS", "PEDIDO", "REPOSO")
+ESPECIALES = ("REPARA", "RAMAS", "INTEGRA", "PEDIDO", "REPOSO")
 CAMPOS = ("Qué", "Por qué", "Verificación", "Rinde", "Skills", "Revisión", "Issues", "PR")
 RINDE = ("producto", "evidencia", "borde", "loop", "nada")
 REVISION = ("subagente", "propia")
@@ -62,6 +65,18 @@ def ahora(a) -> dt.datetime:
     if v:
         return dt.datetime.fromisoformat(v.replace("Z", "+00:00"))
     return dt.datetime.now(dt.timezone.utc)
+
+
+TODAS = "+refs/heads/*:refs/remotes/origin/*"
+
+
+def traer(cwd: Path | None = None) -> subprocess.CompletedProcess:
+    """Baja todas las ramas del remoto con su refspec explícito.
+
+    Un clon de una sola rama (`git clone --depth 1`, el que trae la sesión) tiene `remote.origin.fetch` solo para su
+    rama: ahí `git fetch origin` no ve `dev` ni las `loop/N`, y `git fetch origin dev` tampoco crea `origin/dev`.
+    """
+    return git("fetch", "-q", "--prune", "origin", TODAS, cwd=cwd)
 
 
 def ref(nombre: str, cwd: Path | None = None) -> str | None:
@@ -137,10 +152,16 @@ def faltas_entrada(e: dict) -> list[str]:
 
 # ---------------------------------------------------------------- turno
 
-def elegir_modo(ents: list[dict], ramas_propias: list[str], pedidos: list[dict], hay_cambios_ajenos: bool) -> tuple[str, str]:
-    """La escalera de LOOP.md §2, sin la base roja (eso lo decide la línea base de la iteración)."""
+def elegir_modo(ents: list[dict], ramas_propias: list[str], pedidos: list[dict], hay_cambios_ajenos: bool,
+                ajenas: list[str] | None = None, secos: dict[str, str] | None = None) -> tuple[str, str]:
+    """La escalera de LOOP.md §2, sin la base roja (eso lo decide la línea base de la iteración).
+
+    `secos` son los modos sin fuente en dev (`modos_secos`): la deuda no los elige, porque no tienen sobre qué trabajar.
+    """
     if ramas_propias:
         return "RAMAS", "rama propia sin fusionar: " + ", ".join(ramas_propias)
+    if ajenas:
+        return "INTEGRA", "trabajo ajeno al loop sin integrar: " + ", ".join(ajenas)
     if pedidos:
         p = pedidos[0]
         return "PEDIDO", f"issue #{p['number']} del dueño: {p['title']}"
@@ -150,12 +171,41 @@ def elegir_modo(ents: list[dict], ramas_propias: list[str], pedidos: list[dict],
     total = len(ents)
     mejor, deuda_mejor = None, -1
     for m, peso in MODOS.items():
+        if m in (secos or {}):
+            continue
         idx = [i for i, e in enumerate(ents) if e["modo"] == m]
         desde = total - idx[-1] - 1 if idx else total + len(MODOS)
         deuda = desde * peso
         if deuda > deuda_mejor:
             mejor, deuda_mejor = m, deuda
+    if mejor is None:
+        return "REPOSO", "ningún modo tiene fuente en dev; despierta con un issue del dueño o un cambio en dev"
     return mejor, f"el modo con más deuda (iteraciones desde su última vez × peso = {deuda_mejor})"
+
+
+def leccion_pendiente(texto: str) -> bool:
+    """¿Hay en LECCIONES.md una lección vista dos veces o más que su línea no da por «ya es guarda» o «ya es prueba»?"""
+    for bloque in re.split(r"\n(?=L-\d+ · )", texto):
+        m = re.match(r"\s*L-\d+ · visto (\d+)", bloque)
+        if m and int(m.group(1)) >= 2 and not re.search(r"ya es (guarda|prueba)", bloque):
+            return True
+    return False
+
+
+def modos_secos(cwd: Path | None = None) -> dict[str, str]:
+    """Los modos sin fuente en origin/dev, con su motivo (la columna «Tiene trabajo cuando» de LOOP.md §2).
+
+    AUTOMATIZACION mira los workflows de .github/workflows/; META, una lección vista dos veces que espera su guarda.
+    Lo que no se pudo leer no se da por seco.
+    """
+    secos = {}
+    r = git("ls-tree", "--name-only", f"origin/{INTEGRACION}", ".github/workflows/", cwd=cwd)
+    if r.returncode == 0 and not any(re.search(r"\.ya?ml$", x) for x in r.stdout.splitlines()):
+        secos["AUTOMATIZACION"] = "no hay workflows en .github/workflows/"
+    lecciones = git("show", f"origin/{INTEGRACION}:{LECCIONES}", cwd=cwd)
+    if lecciones.returncode == 0 and not leccion_pendiente(lecciones.stdout):
+        secos["META"] = "ninguna lección vista dos veces espera su guarda"
+    return secos
 
 
 def pedidos_abiertos(issues: list[dict]) -> list[dict]:
@@ -229,13 +279,87 @@ def clasificar_ramas(a, cwd: Path | None = None) -> dict:
     return res
 
 
+def leer_veredictos(cwd: Path | None = None) -> dict:
+    """{rama: {"sha", "veredicto", "motivo"}} de origin/dev: lo ya juzgado no se reevalúa mientras no cambie su sha."""
+    try:
+        datos = json.loads(leer_remoto(VEREDICTOS, cwd) or "{}")
+    except json.JSONDecodeError:
+        return {}
+    return datos if isinstance(datos, dict) else {}
+
+
+def ramas_remotas(cwd: Path | None = None) -> list[tuple[str, str]]:
+    r = git("for-each-ref", "--format=%(refname:short) %(objectname)", "refs/remotes/origin/", cwd=cwd)
+    res = []
+    for linea in r.stdout.splitlines():
+        partes = linea.split()
+        if len(partes) == 2 and partes[0].startswith("origin/") and partes[0] != "origin/HEAD":
+            res.append((partes[0][len("origin/"):], partes[1]))
+    return res
+
+
+def clasificar_ajenas(ramas: list[tuple[str, str]], prs: list[dict], veredictos: dict, protegidas: list[str],
+                      integradas: set[str]) -> list[str]:
+    """El trabajo ajeno al loop sin integrar (paso INTEGRA de LOOP.md §2).
+
+    Cuenta los PR abiertos contra dev desde una rama que no es loop/N, y las ramas que no son del loop, no están en
+    dev, no tienen un PR (abierto, cerrado o fusionado) con ese mismo sha ni un veredicto con ese sha.
+    `integradas` son los nombres de las ramas cuya punta ya está en dev.
+    """
+    res = []
+    abiertos = set()
+    for p in prs:
+        cabeza = p.get("head", {}).get("ref", "")
+        if p.get("state") == "open" and p.get("base", {}).get("ref") == INTEGRACION and not re.fullmatch(r"loop/\d+", cabeza):
+            res.append(f"PR #{p['number']} ({cabeza})")
+            abiertos.add(cabeza)
+    juzgadas = {(p.get("head", {}).get("ref"), p.get("head", {}).get("sha")) for p in prs}
+    for rama, sha in ramas:
+        if rama in protegidas or rama.startswith("loop/") or rama in integradas or rama in abiertos:
+            continue
+        if (rama, sha) in juzgadas:
+            continue
+        v = veredictos.get(rama)
+        if isinstance(v, dict) and v.get("sha") == sha:
+            continue
+        res.append(f"rama {rama} sin PR")
+    return res
+
+
+def protegidas_lista(cwd: Path | None = None) -> list[str]:
+    try:
+        return list(json.loads((Path(cwd) if cwd else RAIZ).joinpath(PROTEGIDAS).read_text(encoding="utf-8"))["ramas"])
+    except (OSError, json.JSONDecodeError, KeyError, TypeError):
+        return [RELEASE, INTEGRACION]
+
+
+def trabajo_ajeno(cwd: Path | None = None) -> tuple[list[str], str]:
+    prs, err = gh_api(f"repos/{DUENO_REPO}/pulls?state=all&per_page=100")
+    if prs is None:
+        return [], f"PR: no comprobado ({err})"
+    ramas = ramas_remotas(cwd)
+    integradas = {r for r, sha in ramas if es_ancestro(sha, f"origin/{INTEGRACION}", cwd)}
+    return clasificar_ajenas(ramas, prs, leer_veredictos(cwd), protegidas_lista(cwd), integradas), ""
+
+
 def sesion_actual() -> str:
     return os.environ.get("LOOP_SESION") or os.environ.get("CLAUDE_CODE_SESSION_ID") or ""
 
 
-def cambios_ajenos_desde(fecha: str, cwd: Path | None = None) -> bool:
-    r = git("log", "--format=%s", f"--since={fecha}T00:00:00Z", f"origin/{INTEGRACION}", cwd=cwd)
-    return any(not es_del_loop(s) for s in r.stdout.splitlines())
+def cambios_ajenos_desde(n: int, cwd: Path | None = None) -> bool:
+    """¿Llegó a dev algo ajeno al loop después de fusionar la iteración n?
+
+    Se mira solo lo que llegó a dev (`--first-parent`), no los commits de adentro de cada rama: los de una loop/N
+    llevan el asunto de su cambio, y contarlos como ajenos no dejaba descansar al loop. Sin encontrar la n, hasta el
+    comienzo.
+    """
+    r = git("log", "--first-parent", "--format=%s", f"origin/{INTEGRACION}", cwd=cwd)
+    for asunto in r.stdout.splitlines():
+        if not es_del_loop(asunto):
+            return True
+        if re.search(rf"^(Loop |Merge .*\bloop/){n}\b", asunto):
+            return False
+    return True
 
 
 def es_del_loop(asunto: str) -> bool:
@@ -251,12 +375,17 @@ def calcular_turno(a) -> tuple[str, str, list[str]]:
     if issues is None:
         avisos.append(f"issues: no comprobado ({err})")
         issues = []
-    ajenos = cambios_ajenos_desde(ents[-2]["fecha"]) if len(ents) >= 2 else True
-    modo, motivo = elegir_modo(ents, ramas["propias"] + ramas["varadas"], pedidos_abiertos(issues), ajenos)
+    ajenos = cambios_ajenos_desde(ents[-2]["n"]) if len(ents) >= 2 else True
+    ajenas, err = trabajo_ajeno()
+    if err:
+        avisos.append(f"trabajo ajeno: {err}")
+    modo, motivo = elegir_modo(ents, ramas["propias"] + ramas["varadas"], pedidos_abiertos(issues), ajenos, ajenas,
+                               modos_secos())
     return modo, motivo, avisos
 
 
 def cmd_turno(a) -> int:
+    traer()
     modo, motivo, avisos = calcular_turno(a)
     print(f"{modo}: {motivo}")
     for x in avisos:
@@ -284,13 +413,17 @@ def cmd_issues(a) -> int:
 
 
 def cmd_contexto(a) -> int:
-    git("fetch", "-q", "--prune", "origin")
+    traer()
     modo, motivo, avisos = calcular_turno(a)
     print(f"Turno: {modo}: {motivo}")
     ramas = clasificar_ramas(a)
     print("Ramas propias sin fusionar:", ", ".join(ramas["propias"]) or "ninguna")
     print("Reclamos ajenos vigentes:", ", ".join(ramas["vigentes"]) or "ninguno")
     print("Varadas (ajenas vencidas):", ", ".join(ramas["varadas"]) or "ninguna")
+    ajenas, err = trabajo_ajeno()
+    print("Trabajo ajeno sin integrar:", (", ".join(ajenas) or "ninguno") if not err else err)
+    secos = modos_secos()
+    print("Modos sin fuente (la deuda no los elige):", "; ".join(f"{m}: {x}" for m, x in secos.items()) or "ninguno")
     prs, err = gh_api(f"repos/{DUENO_REPO}/pulls?state=open&base={INTEGRACION}&per_page=100")
     if prs is None:
         print("PR abiertos contra dev: no comprobado:", err)
@@ -333,7 +466,7 @@ def cmd_reclamar(a) -> int:
     if not yo:
         print("reclamar: falta la sesión (CLAUDE_CODE_SESSION_ID o LOOP_SESION)")
         return ENTORNO
-    f = git("fetch", "-q", "--prune", "origin", cwd=cwd)
+    f = traer(cwd)
     if f.returncode != 0:
         print("reclamar: sin remoto:", f.stderr.strip()[:200])
         return SIN_REMOTO
@@ -363,7 +496,7 @@ def cmd_reclamar(a) -> int:
         if not re.search(r"rejected|already exists|fetch first|stale", err, re.I):
             print("reclamar: sin remoto:", err.strip()[:200])
             return SIN_REMOTO
-        git("fetch", "-q", "origin", cwd=cwd)
+        traer(cwd)
     print("reclamar: Ocupada (tres choques seguidos)")
     return OCUPADA
 
@@ -577,6 +710,7 @@ def cmd_puerta(a) -> int:
 
 def cmd_cierre(a) -> int:
     n = a.n
+    traer()  # sin esto, en un clon de una sola rama el push de loop/N no deja origin/loop/N y cierre no sale nunca
     faltas = []
     if git("status", "--porcelain").stdout.strip():
         faltas.append("el árbol tiene cambios sin commitear")
@@ -607,7 +741,7 @@ def cmd_cierre(a) -> int:
 
 
 def cmd_fusionada(a) -> int:
-    git("fetch", "-q", "origin")
+    traer()
     for r in (f"origin/loop/{a.n}", f"loop/{a.n}"):
         sha = ref(r)
         if sha:
