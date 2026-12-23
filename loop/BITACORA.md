@@ -78,3 +78,13 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Issues: sin pedidos
 - PR: #22
 - Siguiente: seis insignias con texto blanco no llegan al contraste 4,5:1 (Docker, Git, Node.js, uv, Vite y Claude Code).
+
+## Loop 8 · PROYECTOS · 2026-12-23
+- Qué: los ocho proyectos en tres grupos: herramientas para agentes de IA, aplicaciones con el código a la vista, y trabajo y tesis.
+- Por qué: la lista pasó de cinco a ocho (loops 2, 4 y 6) y se leía de corrido.
+- Verificación: puerta VERDE; las ocho descripciones, sin cambios (diff de líneas ordenadas). Visto en Chromium con el CSS de Markdown de GitHub a 900 px. No es la página real.
+- Rinde: producto
+- Skills: ux-copy (de turno, tras saltar code-simplification, que es para código: títulos que dicen qué hay adentro), revision-adversaria.
+- Revisión: subagente (listo con reservas: los grupos mezclan tema y contexto; se acepta, porque así un proyecto cae en uno solo)
+- Issues: sin pedidos
+- PR: #23
