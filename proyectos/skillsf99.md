@@ -9,8 +9,8 @@ Una skill es una carpeta con instrucciones que un agente de IA lee antes de hace
 Aquí están las que usan mis proyectos, las de afuera y las propias.
 
 - **Un catálogo por áreas**, con un resumen en español de cada skill.
-- **De cada una se sabe de dónde salió**: su origen, su versión, su licencia si la tiene, los cambios respecto del original y una huella
-  (sha256) que delata si alguien la tocó.
+- **De cada una se sabe de dónde salió**: su origen, su versión, su licencia si la tiene, los cambios respecto del
+  original y una huella (sha256) que delata si alguien la tocó.
 - **Dos skills eligen por ti**: qué skills copiar a un proyecto, y con qué modelo y esfuerzo correr cada paso.
 - **Un loop de agentes lo mantiene** y deja escrito lo que aprende.
 
@@ -22,4 +22,4 @@ Python y Agent Skills, para Claude Code y Codex.
 
 El código es privado, pero te lo puedo mostrar: [pide una demo de skillsf99](mailto:bfigueroa@miuandes.cl?subject=Demo%20de%20skillsf99).
 
-[Volver a los proyectos](../README.md#proyectos)
+[Volver a los proyectos](https://github.com/bfigueroa99#proyectos)
