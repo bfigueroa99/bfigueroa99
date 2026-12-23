@@ -214,3 +214,13 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Issues: ninguno.
 - PR: #35.
 - Siguiente: el portafolio es la única aplicación pública sin captura.
+
+## Loop 21 · CORRECCION · 2026-12-23
+- Qué: las capturas del README quedan en su propio párrafo dentro de la lista.
+- Por qué: iban pegadas a la última línea del texto.
+- Verificación: puerta VERDE; visto en Chromium con el CSS de Markdown de GitHub a 900 px claro y 390 px oscuro.
+- Rinde: producto
+- Skills: de turno, design-critique (de su punto de jerarquía y espacios salió el cambio).
+- Revisión: subagente general-purpose; con un parser GFM sigue siendo una lista de cuatro elementos y no se perdió texto.
+- Issues: ninguno.
+- PR: #36.
