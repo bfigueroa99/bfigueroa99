@@ -1,4 +1,4 @@
-<!-- Fuente: la ficha pública del portafolio (src/datos.js) y, para el stack, los repos de Brunell. Si cambian, se corrige aquí. -->
+<!-- Fuente: los repos de Brunell, leídos el 2026-12-23. El portafolio (src/datos.js) decía Django, que era el backend de 2025. Si cambian, se corrige aquí. -->
 # Brunell.io
 
 Analítica de video con IA, de la cámara al panel. Trabajo en la empresa. 🔒 El código no es público.
