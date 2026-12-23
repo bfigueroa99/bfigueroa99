@@ -42,6 +42,9 @@ terminal, sobre la cordillera de Santiago, que cambia con la hora.
 - [**Políglota**](https://github.com/bfigueroa99/Poliglota) · código público · <sub>TypeScript · React · Django</sub><br />
   Un juego para aprender a programar y a usar herramientas como Vim, Git y Docker: lecciones cortas, ejercicios y un
   jefe al final de cada mundo. También enseña ciencias de la computación.
+- [**R6 Replay Lab**](https://github.com/bfigueroa99/r6-replay-lab) · código público · <sub>Python · Django · React</sub><br />
+  Lee las repeticiones de tus partidas de Rainbow Six Siege en tu propio PC y te dice, con números, en qué estás
+  fallando: duelos de apertura, muertes sin respuesta, mapas y operadores.
 - [**Brunell.io**](proyectos/brunell.md) · 🔒 código privado, trabajo en la empresa · <sub>Django · YOLO</sub><br />
   Analítica de video con IA: un backend de eventos, detección en vivo y un panel de reportes.
 - [**Media Master**](proyectos/media-master.md) · 🔒 código privado, proyecto de tesis · <sub>Django · React</sub><br />
