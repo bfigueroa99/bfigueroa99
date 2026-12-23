@@ -67,3 +67,14 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Issues: sin pedidos
 - PR: #21
 - Siguiente: en el teléfono, la nota al pie de «Proyectos» se escribe encima de sí misma: GitHub le pone `line-height: 0` a `<sub>`.
+
+## Loop 7 · CORRECCION · 2026-12-23
+- Qué: la explicación del 🔒 pasa a texto normal y va antes de la lista; la línea del banner, también en texto normal.
+- Por qué: en el teléfono la nota se escribía encima de sí misma (GitHub le pone `line-height: 0` a `<sub>`).
+- Verificación: puerta VERDE. Vista en Chromium con el CSS de Markdown de GitHub a 320 y 500 px, antes y después; el revisor la vio de 280 a 412 px. No es la página real.
+- Rinde: producto
+- Skills: accessibility (de turno, tras saltar validate-data, que revisa análisis con cifras: el reflujo a 320 px), revision-adversaria.
+- Revisión: subagente (no encontró cómo romperlo; un menor corregido)
+- Issues: sin pedidos
+- PR: #22
+- Siguiente: seis insignias con texto blanco no llegan al contraste 4,5:1 (Docker, Git, Node.js, uv, Vite y Claude Code).
