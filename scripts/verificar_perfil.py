@@ -4,11 +4,13 @@
 Uso: python3 scripts/verificar_perfil.py [raíz-del-repo]
 Sale con 0 si todo está bien y con 1 si hay problemas (los lista en stderr).
 
-README.md:
+README.md y las fichas de proyectos/*.md:
   - toda <img> lleva alt no vacío;
   - toda imagen está en el repo: si la sirve otro y se cae, el perfil queda con huecos;
   - toda imagen local (src relativo, o en el srcset de un <source> de <picture>) existe en el repo;
   - todo enlace local (relativo, sin contar «#ancla») apunta a un archivo que existe;
+  - toda «#ancla» de este repo tiene su encabezado;
+  - toda ficha de proyectos/ está enlazada desde el README;
   - los enlaces y fuentes son https:, mailto: o relativos (nada de http: plano).
 .github/workflows/*.yml:
   - ningún cron corre cada minuto (campo de minutos "*" o "*/1");
@@ -21,11 +23,13 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote
 
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 CRON_RE = re.compile(r"""cron:\s*["']?([^"'\n#]+)""")
 USES_RE = re.compile(r"""^\s*-?\s*uses:\s*["']?([^"'\s#]+)""", re.MULTILINE)
 MD_LINK_RE = re.compile(r"\]\(([^)\s]+)")
+TITULO_RE = re.compile(r"^#{1,6}\s+(.+?)\s*#*$", re.MULTILINE)
 MD_IMG_RE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)")
 
 
@@ -56,36 +60,72 @@ def _es_relativa(url: str) -> bool:
     return not re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", url) and not url.startswith("//")
 
 
-def revisar_readme(raiz: Path) -> list[str]:
-    readme = raiz / "README.md"
-    if not readme.exists():
-        return ["README.md no existe"]
-    texto = readme.read_text(encoding="utf-8")
+def anclas(texto: str) -> set[str]:
+    """Las anclas que GitHub le pone a cada encabezado: en minúsculas, sin signos y con guiones por espacios."""
+    res: set[str] = set()
+    for titulo in TITULO_RE.findall(texto):
+        base = re.sub(r"[^\w\- ]", "", titulo.lower()).replace(" ", "-")
+        ancla, n = base, 0
+        while ancla in res:
+            n += 1
+            ancla = f"{base}-{n}"
+        res.add(ancla)
+    return res
+
+
+def revisar_md(raiz: Path, nombre: str) -> list[str]:
+    """Las imágenes y los enlaces de un Markdown; lo relativo se resuelve desde su carpeta, como en GitHub."""
+    archivo = raiz / nombre
+    if not archivo.exists():
+        return [f"{nombre} no existe"]
+    texto = archivo.read_text(encoding="utf-8")
+    carpeta = archivo.parent
     p = _Etiquetas()
     p.feed(texto)
     errores = []
     for img in p.imgs:
         src = img.get("src") or "(sin src)"
         if not (img.get("alt") or "").strip():
-            errores.append(f"README.md: <img> sin alt: {src[:60]}")
-        if img.get("src") and _es_relativa(img["src"]) and not (raiz / img["src"].split("#")[0]).exists():
-            errores.append(f"README.md: imagen local que no existe: {img['src']}")
+            errores.append(f"{nombre}: <img> sin alt: {src[:60]}")
+        if img.get("src") and _es_relativa(img["src"]) and not (carpeta / img["src"].split("#")[0]).exists():
+            errores.append(f"{nombre}: imagen local que no existe: {img['src']}")
     for src in p.srcset:
-        if _es_relativa(src) and not (raiz / src.split("#")[0]).exists():
-            errores.append(f"README.md: imagen local que no existe (srcset): {src}")
+        if _es_relativa(src) and not (carpeta / src.split("#")[0]).exists():
+            errores.append(f"{nombre}: imagen local que no existe (srcset): {src}")
     imagenes = {img.get("src") for img in p.imgs} | set(p.srcset)
     for src in sorted({s for s in imagenes if s} | set(MD_IMG_RE.findall(texto))):
         if not _es_relativa(src):
-            errores.append(f"README.md: imagen de otro servicio (guárdala en el repo): {src[:80]}")
+            errores.append(f"{nombre}: imagen de otro servicio (guárdala en el repo): {src[:80]}")
     for url in p.urls + p.srcset + MD_LINK_RE.findall(texto):
-        if url.startswith("#"):
-            continue
         if _es_relativa(url):
-            if url not in imagenes and not (raiz / url.split("#")[0]).exists():
-                errores.append(f"README.md: enlace local que no existe: {url}")
+            if url in imagenes:
+                continue
+            ruta, _, ancla = url.partition("#")
+            destino = carpeta / ruta if ruta else archivo
+            if not destino.exists():
+                errores.append(f"{nombre}: enlace local que no existe: {url}")
+            elif ancla and destino.suffix == ".md" and unquote(ancla) not in anclas(destino.read_text(encoding="utf-8")):
+                errores.append(f"{nombre}: ancla sin encabezado: {url}")
             continue
         if not url.startswith(("https://", "mailto:")):
-            errores.append(f"README.md: enlace que no es https ni mailto: {url[:80]}")
+            errores.append(f"{nombre}: enlace que no es https ni mailto: {url[:80]}")
+    return errores
+
+
+def revisar_readme(raiz: Path) -> list[str]:
+    return revisar_md(raiz, "README.md")
+
+
+def revisar_fichas(raiz: Path) -> list[str]:
+    """Las fichas de proyectos/: sus enlaces, y que el README lleve a cada una."""
+    readme = raiz / "README.md"
+    enlaces = set(MD_LINK_RE.findall(readme.read_text(encoding="utf-8"))) if readme.exists() else set()
+    errores = []
+    for ficha in sorted((raiz / "proyectos").glob("*.md")):
+        nombre = ficha.relative_to(raiz).as_posix()
+        errores += revisar_md(raiz, nombre)
+        if nombre not in {e.split("#")[0] for e in enlaces}:
+            errores.append(f"{nombre}: el README no enlaza esta ficha")
     return errores
 
 
@@ -109,7 +149,7 @@ def revisar_workflow(ruta: Path) -> list[str]:
 
 
 def revisar(raiz: Path) -> list[str]:
-    errores = revisar_readme(raiz)
+    errores = revisar_readme(raiz) + revisar_fichas(raiz)
     for wf in sorted((raiz / ".github" / "workflows").glob("*.y*ml")):
         errores += revisar_workflow(wf)
     return errores

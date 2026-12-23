@@ -6,12 +6,14 @@ El README de perfil de GitHub de Benjamin (`README.md`, con `banner.jpg`). Todo 
   promueve el dueño. Nadie empuja a `master`, y a `dev` se llega por PR fusionado con commit de merge.
 - **Insignias**: viven en `insignias/`, no se piden a shields.io cada vez que alguien abre el perfil. Una nueva se baja de
   `https://img.shields.io/badge/<nombre>-<color>?style=flat-square&logo=<logo>` y se guarda ahí, en ese mismo estilo.
+- **Fichas**: `proyectos/` guarda una por proyecto sin código público, enlazada desde el README. Dice solo lo que el
+  portafolio ya publica, y su primera línea nombra la fuente: si la fuente cambia, se corrige la ficha.
 - **El loop**: `LOOP.md` (protocolo, directiva y lo que no se toca) y `.claude/skills/iteracion/SKILL.md`
   (`/iteracion`). Su herramienta es `loop/loop.py`; la bitácora, `loop/BITACORA.md` (se lee por la cola).
 - **Puerta**: `python3 loop/loop.py puerta`, antes de cada PR. Un comando, un código: 0 verde. Revisa el README
   (imágenes con `alt`, enlaces), las pruebas de `tests/` y la propia herramienta.
-- **Sin el loop**: `python3 scripts/verificar_perfil.py` revisa el README (imágenes con `alt` y presentes, enlaces
-  `https`/`mailto`/locales) y los workflows (cron, acciones fijadas por SHA, `permissions:`). Sus pruebas están en
+- **Sin el loop**: `python3 scripts/verificar_perfil.py` revisa el README y las fichas (imágenes con `alt` y presentes,
+  enlaces `https`/`mailto`/locales, anclas, que ninguna ficha quede suelta) y los workflows (cron, acciones fijadas por SHA, `permissions:`). Sus pruebas están en
   `tests/` (`python3 -m pytest -q tests`); solo usa la biblioteca estándar.
 
 <!-- skillsf99:enlace -->

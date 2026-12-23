@@ -70,8 +70,8 @@ class PruebasReadme(RepoTemporal):
         self.assertIn("falta.jpg", errores[0])
 
     def test_enlace_local_inexistente(self):
-        self.escribir("LEEME.md", "x")
-        self.escribir("README.md", '<a href="falta.md">x</a> [y](otra/falta.md#seccion) [z](LEEME.md#a) [w](#arriba)')
+        self.escribir("LEEME.md", "# A")
+        self.escribir("README.md", '## Arriba\n<a href="falta.md">x</a> [y](otra/falta.md#seccion) [z](LEEME.md#a) [w](#arriba)')
         errores = vp.revisar_readme(self.raiz)
         self.assertEqual(len(errores), 2, errores)
         self.assertTrue(all("enlace local que no existe" in e for e in errores))
@@ -79,6 +79,37 @@ class PruebasReadme(RepoTemporal):
     def test_enlace_http_plano(self):
         self.escribir("README.md", '<a href="http://inseguro.cl">x</a> [y](http://otro.cl)')
         self.assertEqual(len(vp.revisar_readme(self.raiz)), 2)
+
+
+    def test_ancla_sin_encabezado(self):
+        self.escribir("LEEME.md", "# Hola")
+        self.escribir("README.md", "## Sobre mí\n## ¿Qué hace?\n## Sobre mí\n"
+                                   "[a](#sobre-mí) [b](#sobre-mí-1) [c](#qué-hace) [d](#sobre-mí-2) [f](#sobre-m%C3%AD) [e](LEEME.md#chao)")
+        errores = vp.revisar_readme(self.raiz)
+        self.assertEqual(len(errores), 2, errores)
+        self.assertIn("#sobre-mí-2", errores[0])
+        self.assertIn("LEEME.md#chao", errores[1])
+
+
+class PruebasFichas(RepoTemporal):
+    def setUp(self):
+        super().setUp()
+        (self.raiz / "proyectos").mkdir()
+        self.escribir("README.md", "## Proyectos\n[a](proyectos/a.md)")
+
+    def test_ficha_correcta(self):
+        self.escribir("proyectos/a.md", "# A\n[Volver](../README.md#proyectos)")
+        self.assertEqual(vp.revisar(self.raiz), [])
+
+    def test_ficha_con_enlace_roto(self):
+        # Lo relativo sale de la carpeta de la ficha: README.md desde proyectos/ no existe.
+        self.escribir("proyectos/a.md", "# A\n[x](README.md) [y](../README.md#otra) [z](http://x.cl)")
+        self.assertEqual(len(vp.revisar(self.raiz)), 3, vp.revisar(self.raiz))
+
+    def test_ficha_sin_enlace_desde_el_readme(self):
+        self.escribir("proyectos/a.md", "# A")
+        self.escribir("proyectos/b.md", "# B")
+        self.assertEqual(vp.revisar(self.raiz), ["proyectos/b.md: el README no enlaza esta ficha"])
 
 
 class PruebasWorkflow(RepoTemporal):
