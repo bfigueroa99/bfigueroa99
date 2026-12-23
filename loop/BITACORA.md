@@ -182,3 +182,14 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Revisión: subagente general-purpose del loop 15, que leyó el README y las fichas completos y no halló errores; después solo cambió la cifra de skillsf99, revisada en el 16.
 - Issues: ninguno.
 - PR: #32.
+
+## Loop 18 · PROYECTOS · 2026-12-23
+- Qué: el README muestra el inicio de Políglota, con enlace al repositorio.
+- Por qué: es un juego y se entiende al verlo; el loop 14 hizo lo mismo con GraphBranch.
+- Verificación: puerta VERDE; la app, levantada en local desde su `master` sin backend ni cuenta; el README, visto a 900 px claro y 390 px oscuro.
+- Rinde: producto
+- Skills: broken-links (archivo local presente, repositorio en 200); saltada, testing-strategy (no toca código).
+- Revisión: subagente general-purpose; alt, datos y HTML bien. Anotó que Políglota no dice de dónde salió el dibujo del ave; es el emblema de esa app, con licencia MIT.
+- Issues: ninguno.
+- PR: #33.
+- Siguiente: R6 Replay Lab trae datos de demostración (`manage.py seed_demo`), así que también se puede fotografiar.

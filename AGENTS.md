@@ -10,8 +10,9 @@ El README de perfil de GitHub de Benjamin (`README.md`, con `banner.jpg`). Todo 
   Claude Code y FastAPI van así, y no se vuelven a bajar con el color original.
 - **Fichas**: `proyectos/` guarda una por proyecto sin código público, enlazada desde el README. Dice solo lo que el
   portafolio ya publica o qué hace y con qué está hecho, y su primera línea nombra la fuente: si cambia, se corrige la ficha.
-- **Capturas**: `capturas/` guarda copias en WebP, no enlaces a otro repo. La de GraphBranch es un recorte
-  de su `docs/captura-3d.png` (solo el grafo, para que en un teléfono se distingan las ramas), con datos ficticios.
+- **Capturas**: `capturas/` guarda copias en WebP, no enlaces a otro repo. La de GraphBranch es un recorte de su
+  `docs/captura-3d.png` (solo el grafo, para que en un teléfono se distingan las ramas), con datos ficticios. La de
+  Políglota es un recorte de su inicio, con la app levantada sin backend (`npm run dev`) en una ventana de 1000 px.
 - **El loop**: `LOOP.md` (protocolo, directiva y lo que no se toca) y `.claude/skills/iteracion/SKILL.md`
   (`/iteracion`). Su herramienta es `loop/loop.py`; la bitácora, `loop/BITACORA.md` (se lee por la cola).
 - **Puerta**: `python3 loop/loop.py puerta`, antes de cada PR. Un comando, un código: 0 verde. Revisa el README
