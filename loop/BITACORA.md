@@ -130,3 +130,14 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Revisión: subagente (no encontró cómo romperlo)
 - Issues: sin pedidos
 - PR: #27
+
+## Loop 13 · CORRECCION · 2026-12-23
+- Qué: las fichas de supermcp y skillsf99 ofrecen pedir una demo por correo; la de skillsf99 ya no dice que toda skill tiene licencia.
+- Por qué: quien abría la ficha de un proyecto privado no tenía cómo verlo.
+- Verificación: puerta VERDE; `demo: true` en `src/datos.js` del Portafolio, solo en esos dos; el dueño dejó fuera a Brunell.io y Media Master (Portafolio#17).
+- Rinde: producto
+- Skills: accessibility (de turno: el enlace dice de qué proyecto es la demo), revision-adversaria.
+- Revisión: subagente (listo con reservas: la licencia en la ficha, corregida)
+- Issues: sin pedidos
+- PR: #28
+- Siguiente: los proyectos con código público no muestran ninguna captura; el cargo, las fechas y la formación son datos personales nuevos y piden un issue del dueño.
