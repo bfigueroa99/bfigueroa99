@@ -27,6 +27,8 @@ También los puedes recorrer en mi [portafolio](https://portafolio-f99-s-project
 terminal, sobre la cordillera de Santiago, que cambia con la hora. Los proyectos con 🔒 no tienen el código a la vista:
 su nombre abre una ficha con qué hacen y con qué están hechos. Los demás abren su repositorio.
 
+### Herramientas para agentes de IA
+
 - [**supermcp**](proyectos/supermcp.md) · 🔒 código privado · <sub>Python · FastMCP</sub><br />
   Un servidor MCP que reúne en uno solo las herramientas de otros servidores, APIs, bases de datos y el navegador. Por
   defecto, nada escribe sin aprobación, y las claves de su configuración no llegan al modelo. Con 306 herramientas de 16
@@ -34,18 +36,24 @@ su nombre abre una ficha con qué hacen y con qué están hechos. Los demás abr
 - [**skillsf99**](proyectos/skillsf99.md) · 🔒 código privado · <sub>Python · Agent Skills</sub><br />
   Más de 600 skills para Claude Code y Codex en un catálogo por áreas, cada una con su procedencia: origen fijado,
   licencia y sha256. Un loop de agentes lo mantiene.
-- [**Portafolio**](https://github.com/bfigueroa99/Portafolio) · código público · <sub>React · Vite · SVG</sub><br />
-  Mi sitio: un escritorio Linux, al estilo de GNOME, con ventanas, dock y terminal sobre una escena de Santiago
-  dibujada en SVG, con la luz de la hora real.
-- [**GraphBranch**](https://github.com/bfigueroa99/GraphBranch) · código público · <sub>JavaScript · Three.js · D3 · Electron</sub><br />
+
+### Aplicaciones con el código a la vista
+
+- [**GraphBranch**](https://github.com/bfigueroa99/GraphBranch) · <sub>JavaScript · Three.js · D3 · Electron</sub><br />
   Las ramas de un repositorio de GitHub, GitLab, Codeberg o Bitbucket dibujadas en vivo, en 3D o en 2D, con avisos de
   los commits y pull requests nuevos.
-- [**Políglota**](https://github.com/bfigueroa99/Poliglota) · código público · <sub>TypeScript · React · Django</sub><br />
+- [**Políglota**](https://github.com/bfigueroa99/Poliglota) · <sub>TypeScript · React · Django</sub><br />
   Un juego para aprender a programar y a usar herramientas como Vim, Git y Docker: lecciones cortas, ejercicios y un
   jefe al final de cada mundo. También enseña ciencias de la computación.
-- [**R6 Replay Lab**](https://github.com/bfigueroa99/r6-replay-lab) · código público · <sub>Python · Django · React</sub><br />
+- [**R6 Replay Lab**](https://github.com/bfigueroa99/r6-replay-lab) · <sub>Python · Django · React</sub><br />
   Lee las repeticiones de tus partidas de Rainbow Six Siege en tu propio PC, con Windows, y te dice con números en qué
   estás fallando: duelos de apertura, muertes que nadie vengó, mapas y operadores.
+- [**Portafolio**](https://github.com/bfigueroa99/Portafolio) · <sub>React · Vite · SVG</sub><br />
+  Mi sitio: un escritorio Linux, al estilo de GNOME, con ventanas, dock y terminal sobre una escena de Santiago
+  dibujada en SVG, con la luz de la hora real.
+
+### Trabajo y tesis
+
 - [**Brunell.io**](proyectos/brunell.md) · 🔒 código privado, trabajo en la empresa · <sub>Django · YOLO</sub><br />
   Analítica de video con IA: un backend de eventos, detección en vivo y un panel de reportes.
 - [**Media Master**](proyectos/media-master.md) · 🔒 código privado, proyecto de tesis · <sub>Django · React</sub><br />
