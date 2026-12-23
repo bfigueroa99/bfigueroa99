@@ -162,3 +162,13 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Issues: ninguno.
 - PR: #30.
 - Siguiente: la cifra de skillsf99 en el README y su ficha.
+
+## Loop 16 · PROYECTOS · 2026-12-23
+- Qué: el README y la ficha de skillsf99 dicen «más de 700 skills»; decían «más de 600».
+- Por qué: skillsf99 tiene 705 en `master` y 710 en `dev`, contando las carpetas de `skills/`.
+- Verificación: puerta VERDE; contadas en las dos ramas; el portafolio, en `dev`, ya dice «más de 700».
+- Rinde: producto
+- Skills: living-docs-governance (contar en la fuente antes de cambiar la cifra); saltada, python-patterns (no toca código).
+- Revisión: subagente general-purpose, contó por su lado y dio lo mismo.
+- Issues: ninguno.
+- PR: #31.
