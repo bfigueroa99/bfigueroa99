@@ -143,11 +143,11 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Siguiente: los proyectos con código público no muestran ninguna captura; el cargo, las fechas y la formación son datos personales nuevos y piden un issue del dueño.
 
 ## Loop 14 · PROYECTOS · 2026-12-23
-- **Qué**: el README muestra una captura de GraphBranch (sus ramas en 3D), que enlaza al repositorio.
-- **Por qué**: los ocho proyectos se describían solo con texto, y este se entiende mirándolo.
-- **Verificación**: puerta VERDE; vista en Chromium con el CSS de Markdown de GitHub a 900 px claro y 390 px oscuro.
-- **Rinde**: contenido.
-- **Skills**: de turno, on-page-seo (nombre de archivo, alt y peso: 28 KB en vez de 316).
-- **Revisión**: subagente general-purpose; un hallazgo, corregido: AGENTS.md decía que en un teléfono se leían los nombres, y solo se distinguen las ramas.
-- **Issues**: ninguno.
-- **PR**: #29.
+- Qué: el README muestra una captura de GraphBranch (sus ramas en 3D), que enlaza al repositorio.
+- Por qué: los ocho proyectos se describían solo con texto, y este se entiende mirándolo.
+- Verificación: puerta VERDE; vista en Chromium con el CSS de Markdown de GitHub a 900 px claro y 390 px oscuro.
+- Rinde: producto
+- Skills: de turno, on-page-seo (nombre de archivo, alt y peso: 28 KB en vez de 316).
+- Revisión: subagente general-purpose; un hallazgo, corregido: AGENTS.md decía que en un teléfono se leían los nombres, y solo se distinguen las ramas.
+- Issues: ninguno.
+- PR: #29.
