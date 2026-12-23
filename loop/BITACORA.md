@@ -172,3 +172,13 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Revisión: subagente general-purpose, contó por su lado y dio lo mismo.
 - Issues: ninguno.
 - PR: #31.
+
+## Loop 17 · CORRECCION · 2026-12-23
+- Qué: relectura completa del README y las cuatro fichas; no hay errores que corregir.
+- Por qué: tocaba CORRECCION por deuda, y un modo sin trabajo se anota y cede.
+- Verificación: puerta VERDE; los cuatro repos enlazados dan 200; visto a 900 px (claro y oscuro) y a 390 px. No comprobado: el portafolio y LinkedIn, bloqueados en el entorno.
+- Rinde: nada
+- Skills: de turno, design-critique (jerarquía, contraste y lectura en teléfono: nada que cambiar).
+- Revisión: subagente general-purpose del loop 15, que leyó el README y las fichas completos y no halló errores; después solo cambió la cifra de skillsf99, revisada en el 16.
+- Issues: ninguno.
+- PR: #32.
