@@ -24,3 +24,14 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Issues: sin pedidos
 - PR: #17
 - Siguiente: Políglota y R6 Replay Lab también son públicos y faltan, uno por iteración.
+
+## Loop 3 · CORRECCION · 2026-12-23
+- Qué: la guardia de supermcp, con su alcance real: aprobación «por defecto» y «las claves de su configuración no llegan al modelo», igual en el perfil y en la ficha.
+- Por qué: el perfil prometía «nada escribe» y «no salen nunca», más de lo que supermcp promete.
+- Verificación: puerta VERDE; README de supermcp, «La guardia» y «Permisos y aprobaciones», leídos en la iteración. No se vio dibujado.
+- Rinde: producto
+- Skills: ux-copy (de turno: «reúne en uno solo» y las mismas palabras en los dos textos), revision-adversaria.
+- Revisión: subagente (listo con reservas: acotó la frase de los secretos; corregido)
+- Issues: sin pedidos
+- PR: #18
+- Siguiente: el portafolio (`src/datos.js`) todavía dice «no sale por ningún lado»; se corrige en su repo.
