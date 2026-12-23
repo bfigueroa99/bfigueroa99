@@ -54,8 +54,8 @@ su nombre abre una ficha con qué hacen y con qué están hechos. Los demás abr
 
 ### Trabajo y tesis
 
-- [**Brunell.io**](proyectos/brunell.md) · 🔒 código privado, trabajo en la empresa · <sub>Django · YOLO</sub><br />
-  Analítica de video con IA: un backend de eventos, detección en vivo y un panel de reportes.
+- [**Brunell.io**](proyectos/brunell.md) · 🔒 código privado, trabajo en la empresa · <sub>Python · FastAPI · YOLO · PostgreSQL</sub><br />
+  Analítica de video con IA: detecta en vivo lo que pasa frente a cada cámara y lo convierte en reportes.
 - [**Media Master**](proyectos/media-master.md) · 🔒 código privado, proyecto de tesis · <sub>Django · React</sub><br />
   Un juego para aprender a distinguir noticias reales de falsas.
 
