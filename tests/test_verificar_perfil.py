@@ -103,6 +103,11 @@ class PruebasFichas(RepoTemporal):
         (self.raiz / "proyectos").mkdir()
         self.escribir("README.md", "## Proyectos\n[a](proyectos/a.md)")
 
+    def test_ancla_de_la_pagina_del_perfil(self):
+        self.escribir("proyectos/a.md", f"# A\n[Volver]({vp.PERFIL}#proyectos) [Mal]({vp.PERFIL}#projects)")
+        errores = vp.revisar_fichas(self.raiz)
+        self.assertEqual([e.split("#")[-1] for e in errores], ["projects"], errores)
+
     def test_ficha_correcta(self):
         self.escribir("proyectos/a.md", "# A\n[Volver](../README.md#proyectos)")
         self.assertEqual(vp.revisar(self.raiz), [])
