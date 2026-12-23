@@ -255,3 +255,13 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Issues: ninguno.
 - PR: #39.
 - Siguiente: decide el dueño: si suma `ciencias_computacionales` y Loft (`messager-pidge`), los dos públicos, y si agrega cargo, fechas y formación.
+
+## Loop 25 · META · 2026-12-23
+- Qué: `turno` llega a REPOSO tras dos iteraciones sin trabajo, aunque las ramas del loop hayan traído commits ese día.
+- Por qué: con los loops 23 y 24 en «nada», `turno` seguía repartiendo modos; tomaba por ajenos los commits de adentro de sus propias ramas y todo lo del mismo día.
+- Verificación: puerta VERDE con 49 pruebas del loop; la nueva falla sin el cambio.
+- Rinde: loop
+- Skills: validate-data (mirar qué contaba la consulta); saltadas, brand-voice y accessibility (no toca el perfil).
+- Revisión: subagente general-purpose, probó casos en repos temporales; prefijos y pushes directos, bien. Queda un borde: una INTEGRA que rinda «nada» o «loop» no despierta el reposo; una INTEGRA que trae cambios se anota como producto.
+- Issues: ninguno.
+- PR: #40.
