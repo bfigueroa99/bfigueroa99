@@ -13,3 +13,14 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Issues: Refs #8
 - PR: #16
 - Siguiente: `scripts/verificar_perfil.py` no mira las fichas ni las anclas; el README dice «nada escribe sin aprobación» y es el valor por defecto.
+
+## Loop 2 · PROYECTOS · 2026-12-23
+- Qué: el perfil suma GraphBranch, con su repositorio público, su stack y qué hace; la entrada de «Proyectos» y la nota al pie valen para los seis.
+- Por qué: es público y faltaba; de los cinco, solo el portafolio mostraba su código. Decisión provisional: sumarlo se le preguntó al dueño.
+- Verificación: puerta VERDE; README, `package.json`, `vendor/` y `js/sources/` de GraphBranch leídos en la iteración. No comprobado: su web en GitHub Pages. No se vio dibujado.
+- Rinde: producto
+- Skills: design-critique (de turno: los de código público, juntos, y una sola regla en la nota), source-driven-development, revision-adversaria.
+- Revisión: subagente (bloqueó una promesa de avisos de release que solo vale en GitHub; corregido)
+- Issues: sin pedidos
+- PR: #17
+- Siguiente: Políglota y R6 Replay Lab también son públicos y faltan, uno por iteración.
