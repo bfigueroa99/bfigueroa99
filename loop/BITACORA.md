@@ -193,3 +193,13 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Issues: ninguno.
 - PR: #33.
 - Siguiente: R6 Replay Lab trae datos de demostración (`manage.py seed_demo`), así que también se puede fotografiar.
+
+## Loop 19 · CORRECCION · 2026-12-23
+- Qué: el verificador comprueba también las anclas de la página del perfil (`https://github.com/bfigueroa99#…`) contra el README.
+- Por qué: desde el loop 15 las fichas vuelven con ese enlace, y cambiar el título «Proyectos» las habría roto sin aviso.
+- Verificación: puerta VERDE con 25 pruebas (una nueva); con el título cambiado a propósito marca las cuatro fichas.
+- Rinde: producto
+- Skills: validate-data (contrastar cada afirmación con su fuente llevó al hueco); saltadas, accessibility y brand-voice (no toca lo que se ve ni los textos).
+- Revisión: subagente general-purpose; sin falsos positivos. Otras formas de la misma URL (`?tab=readme-ov-file`, mayúsculas) no se miran: ningún enlace las usa.
+- Issues: ninguno.
+- PR: #34.
