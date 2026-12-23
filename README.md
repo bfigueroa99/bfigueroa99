@@ -11,7 +11,7 @@ Soy Benjamin Figueroa, **ingeniero de software** en Santiago, Chile. Hago aplica
 backend que guarda y decide, y el panel donde alguien mira los datos y entiende qué pasó. En paralelo construyo
 herramientas para que los agentes de IA trabajen con orden y sin sorpresas.
 
-- **Web y backend**: Python con Django, Ruby on Rails, Node.js, React y TypeScript
+- **Web y backend**: Python con Django y FastAPI, Ruby on Rails, Node.js, React y TypeScript
 - **IA aplicada**: visión por computador con YOLO, servidores MCP y Agent Skills para Claude Code y Codex
 - **Datos e infraestructura**: PostgreSQL, Docker y Git
 
@@ -72,6 +72,7 @@ su nombre abre una ficha con qué hacen y con qué están hechos. Los demás abr
 
 **Web**<br />
 <img alt="Django" src="insignias/django.svg" />
+<img alt="FastAPI" src="insignias/fastapi.svg" />
 <img alt="Ruby on Rails" src="insignias/ruby-on-rails.svg" />
 <img alt="Node.js" src="insignias/nodejs.svg" />
 <img alt="React" src="insignias/react.svg" />
