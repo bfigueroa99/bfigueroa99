@@ -50,7 +50,9 @@ su nombre abre una ficha con qué hacen y con qué están hechos. Los demás abr
   <a href="https://github.com/bfigueroa99/Poliglota"><img alt="Inicio de Políglota: «Aprende a programar jugando», el botón Empezar y Peuco, el ave rapaz de Chile que acompaña al jugador" src="capturas/poliglota-inicio.webp" width="480" /></a>
 - [**R6 Replay Lab**](https://github.com/bfigueroa99/r6-replay-lab) · <sub>Python · Django · React</sub><br />
   Lee las repeticiones de tus partidas de Rainbow Six Siege en tu propio PC, con Windows, y te dice con números en qué
-  estás fallando: duelos de apertura, muertes que nadie vengó, mapas y operadores.
+  estás fallando: duelos de apertura, muertes que nadie vengó, mapas y operadores. La captura usa datos
+  inventados.<br />
+  <a href="https://github.com/bfigueroa99/r6-replay-lab"><img alt="Consejos de R6 Replay Lab con datos de demostración: «El 92% de tus muertes no las venga nadie», con las rondas que lo respaldan y qué hacer" src="capturas/r6-replay-lab-coach.webp" width="480" /></a>
 - [**Portafolio**](https://github.com/bfigueroa99/Portafolio) · <sub>React · Vite · SVG</sub><br />
   Mi sitio: un escritorio Linux, al estilo de GNOME, con ventanas, dock y terminal sobre una escena de Santiago
   dibujada en SVG, con la luz de la hora real.
