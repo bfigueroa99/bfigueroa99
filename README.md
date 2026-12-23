@@ -24,8 +24,8 @@ herramientas para que los agentes de IA trabajen con orden y sin sorpresas.
 ## Proyectos
 
 También los puedes recorrer en mi [portafolio](https://portafolio-f99-s-projects.vercel.app): un escritorio con su
-terminal, sobre la cordillera de Santiago, que cambia con la hora. Los que llevan 🔒 no tienen el código a la vista: su
-nombre abre una ficha con qué hacen y con qué están hechos. Los demás abren su repositorio.
+terminal, sobre la cordillera de Santiago, que cambia con la hora. Los proyectos con 🔒 no tienen el código a la vista:
+su nombre abre una ficha con qué hacen y con qué están hechos. Los demás abren su repositorio.
 
 - [**supermcp**](proyectos/supermcp.md) · 🔒 código privado · <sub>Python · FastMCP</sub><br />
   Un servidor MCP que reúne en uno solo las herramientas de otros servidores, APIs, bases de datos y el navegador. Por
