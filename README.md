@@ -40,8 +40,8 @@ terminal, sobre la cordillera de Santiago, que cambia con la hora.
   Las ramas de un repositorio de GitHub, GitLab, Codeberg o Bitbucket dibujadas en vivo, en 3D o en 2D, con avisos de
   los commits y pull requests nuevos.
 - [**Políglota**](https://github.com/bfigueroa99/Poliglota) · código público · <sub>TypeScript · React · Django</sub><br />
-  Un juego para aprender Vim, Git, lenguajes de programación y ciencias de la computación: niveles cortos, un jefe al
-  final de cada mundo y ejercicios en un editor Vim de verdad.
+  Un juego para aprender a programar y a usar herramientas como Vim, Git y Docker: lecciones cortas, ejercicios y un
+  jefe al final de cada mundo. También enseña ciencias de la computación.
 - [**Brunell.io**](proyectos/brunell.md) · 🔒 código privado, trabajo en la empresa · <sub>Django · YOLO</sub><br />
   Analítica de video con IA: un backend de eventos, detección en vivo y un panel de reportes.
 - [**Media Master**](proyectos/media-master.md) · 🔒 código privado, proyecto de tesis · <sub>Django · React</sub><br />
