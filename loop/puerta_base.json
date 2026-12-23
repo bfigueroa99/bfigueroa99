@@ -1,4 +1,4 @@
 {
-  "pruebas": 19,
+  "pruebas": 24,
   "nota": "Trinquete: la cantidad de pruebas de pytest de tests/ solo sube. Subirla se fija en el mismo commit que suma las pruebas; bajarla pide una persona."
 }
