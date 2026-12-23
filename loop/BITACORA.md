@@ -151,3 +151,14 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Revisión: subagente general-purpose; un hallazgo, corregido: AGENTS.md decía que en un teléfono se leían los nombres, y solo se distinguen las ramas.
 - Issues: ninguno.
 - PR: #29.
+
+## Loop 15 · CORRECCION · 2026-12-23
+- Qué: las cuatro fichas vuelven al perfil y no al archivo README.md; Media Master dice qué hace quien juega; supermcp aclara que el script es de otro modo.
+- Por qué: el visitante llega desde el perfil y el enlace de vuelta lo dejaba dentro del repo; «alfabetización mediática» no lo entiende cualquiera.
+- Verificación: puerta VERDE; los modos, leídos en el README de supermcp. No comprobado: el salto a `#proyectos` en la página real.
+- Rinde: producto
+- Skills: de turno, plain-language (la jerga de Media Master pasó a lo que hace quien juega).
+- Revisión: subagente general-purpose, sin errores en el diff; vio que el portafolio ya dice «más de 700» skills.
+- Issues: ninguno.
+- PR: #30.
+- Siguiente: la cifra de skillsf99 en el README y su ficha.
