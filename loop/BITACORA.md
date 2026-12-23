@@ -120,3 +120,13 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Issues: sin pedidos
 - PR: #26
 - Siguiente: FastAPI no aparece en «Sobre mí» ni en «Tecnologías», y es lo que usa Brunell.io.
+
+## Loop 12 · PROYECTOS · 2026-12-23
+- Qué: FastAPI aparece en «Sobre mí» y en «Tecnologías», con su insignia.
+- Por qué: es con lo que está hecho el backend de Brunell.io hoy (loop 10) y la presentación no lo nombraba.
+- Verificación: puerta VERDE; `requirements` de los repos de Brunell; contraste de la insignia, 5,32 a 1; vista en Chromium en oscuro. La insignia se armó con el ícono de simple-icons: shields.io está bloqueado aquí.
+- Rinde: producto
+- Skills: validate-data (de turno: cruzó las tecnologías del perfil con los repos; C, C++ y Ruby vienen del CV), revision-adversaria.
+- Revisión: subagente (no encontró cómo romperlo)
+- Issues: sin pedidos
+- PR: #27
