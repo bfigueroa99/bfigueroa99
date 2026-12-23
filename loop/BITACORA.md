@@ -88,3 +88,13 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Revisión: subagente (listo con reservas: los grupos mezclan tema y contexto; se acepta, porque así un proyecto cae en uno solo)
 - Issues: sin pedidos
 - PR: #23
+
+## Loop 9 · CORRECCION · 2026-12-23
+- Qué: seis insignias (Docker, Git, Node.js, uv, Vite y Claude Code) con el fondo más oscuro para que se lea su texto; el verificador mide el contraste de todas.
+- Por qué: su texto blanco contrastaba entre 3,03 y 4,09 a 1; WCAG pide 4,5.
+- Verificación: puerta VERDE con 24 pruebas (eran 19); el verificador marcaba las seis de antes y ahora ninguna; el revisor recalculó las 21. Vistas en Chromium, en claro y en oscuro.
+- Rinde: producto
+- Skills: living-docs-governance (de turno: la excepción al color de marca, escrita en `AGENTS.md`), accessibility-review, revision-adversaria.
+- Revisión: subagente (listo con reservas: un color con nombre pasaba sin medirse; corregido con prueba)
+- Issues: sin pedidos
+- PR: #24
