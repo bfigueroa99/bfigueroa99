@@ -9,7 +9,7 @@ El README de perfil de GitHub de Benjamin (`README.md`, con `banner.jpg`). Todo 
   Si el color de la marca no deja leer el texto (menos de 4,5 a 1), se oscurece el fondo; Docker, Git, Node.js, uv, Vite y
   Claude Code van así, y no se vuelven a bajar con el color original.
 - **Fichas**: `proyectos/` guarda una por proyecto sin código público, enlazada desde el README. Dice solo lo que el
-  portafolio ya publica, y su primera línea nombra la fuente: si la fuente cambia, se corrige la ficha.
+  portafolio ya publica o qué hace y con qué está hecho, y su primera línea nombra la fuente: si cambia, se corrige la ficha.
 - **El loop**: `LOOP.md` (protocolo, directiva y lo que no se toca) y `.claude/skills/iteracion/SKILL.md`
   (`/iteracion`). Su herramienta es `loop/loop.py`; la bitácora, `loop/BITACORA.md` (se lee por la cola).
 - **Puerta**: `python3 loop/loop.py puerta`, antes de cada PR. Un comando, un código: 0 verde. Revisa el README
