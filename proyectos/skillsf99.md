@@ -1,7 +1,7 @@
 <!-- Fuente: la ficha pública del portafolio (src/datos.js) y el README de skillsf99. Si cambian, se corrige aquí. -->
 # skillsf99
 
-Más de 600 skills para Claude Code y Codex, cada una con su procedencia. 🔒 El código no es público.
+Más de 700 skills para Claude Code y Codex, cada una con su procedencia. 🔒 El código no es público.
 
 ## Qué hace
 
