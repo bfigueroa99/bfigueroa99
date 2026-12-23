@@ -42,7 +42,8 @@ su nombre abre una ficha con qué hacen y con qué están hechos. Los demás abr
 
 - [**GraphBranch**](https://github.com/bfigueroa99/GraphBranch) · <sub>JavaScript · Three.js · D3 · Electron</sub><br />
   Las ramas de un repositorio de GitHub, GitLab, Codeberg o Bitbucket dibujadas en vivo, en 3D o en 2D, con avisos de
-  los commits y pull requests nuevos.
+  los commits y pull requests nuevos.<br />
+  <a href="https://github.com/bfigueroa99/GraphBranch"><img alt="Repositorio de demostración en GraphBranch: seis ramas de colores en 3D, con su nombre y los commits como esferas" src="capturas/graphbranch-ramas-en-3d.webp" width="480" /></a>
 - [**Políglota**](https://github.com/bfigueroa99/Poliglota) · <sub>TypeScript · React · Django</sub><br />
   Un juego para aprender a programar y a usar herramientas como Vim, Git y Docker: lecciones cortas, ejercicios y un
   jefe al final de cada mundo. También enseña ciencias de la computación.
