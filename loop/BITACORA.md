@@ -234,3 +234,13 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Revisión: subagente general-purpose; se corrigió la medida que daba AGENTS.md. Leyó completos README, AGENTS y fichas: sin más errores.
 - Issues: ninguno.
 - PR: #37.
+
+## Loop 23 · CORRECCION · 2026-12-23
+- Qué: sin errores que corregir en el README, las fichas ni el verificador.
+- Por qué: tocaba CORRECCION por deuda; el loop 22 terminó con una lectura completa sin más errores.
+- Verificación: puerta VERDE; el README y las fichas, contrastados con `src/datos.js` del portafolio en `dev`, que hoy ya dice FastAPI, PostgreSQL y «más de 700». No comprobado: el sitio del portafolio y LinkedIn, bloqueados en el entorno.
+- Rinde: nada
+- Skills: de turno, code-simplification (leído el verificador, 222 líneas: nada que simplificar sin perder una comprobación).
+- Revisión: subagente general-purpose del loop 22, que leyó completos README, AGENTS y fichas; no cambió nada después.
+- Issues: ninguno.
+- PR: #38.
