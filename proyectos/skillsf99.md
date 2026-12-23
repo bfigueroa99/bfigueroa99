@@ -18,4 +18,8 @@ Aquí están las que usan mis proyectos, las de afuera y las propias.
 
 Python y Agent Skills, para Claude Code y Codex.
 
+## Verlo andando
+
+El código es privado, pero te lo puedo mostrar: [pide una demo de skillsf99](mailto:bfigueroa@miuandes.cl?subject=Demo%20de%20skillsf99).
+
 [Volver a los proyectos](../README.md#proyectos)
