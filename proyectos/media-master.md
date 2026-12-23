@@ -1,7 +1,7 @@
 <!-- Fuente: la ficha pública del portafolio (src/datos.js). Si cambia, se corrige aquí. -->
 # Media Master
 
-¿Real o falsa? Un juego para aprender a leer noticias. 🔒 Proyecto de tesis: el código no es público.
+¿Real o falsa? Un juego para aprender a leer noticias. Proyecto de tesis. 🔒 El código no es público.
 
 ## Qué hace
 

@@ -1,7 +1,7 @@
 <!-- Fuente: la ficha pública del portafolio (src/datos.js). Si cambia, se corrige aquí. -->
 # Brunell.io
 
-Analítica de video con IA, de la cámara al panel. 🔒 Trabajo en la empresa: el código no es público.
+Analítica de video con IA, de la cámara al panel. Trabajo en la empresa. 🔒 El código no es público.
 
 ## Qué hace
 
