@@ -30,6 +30,7 @@ CRON_RE = re.compile(r"""cron:\s*["']?([^"'\n#]+)""")
 USES_RE = re.compile(r"""^\s*-?\s*uses:\s*["']?([^"'\s#]+)""", re.MULTILINE)
 MD_LINK_RE = re.compile(r"\]\(([^)\s]+)")
 TITULO_RE = re.compile(r"^#{1,6}\s+(.+?)\s*#*$", re.MULTILINE)
+NO_ES_TEXTO_RE = re.compile(r"^(```|~~~).*?^\1|<!--.*?-->", re.MULTILINE | re.DOTALL)
 MD_IMG_RE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)")
 
 
@@ -39,9 +40,11 @@ class _Etiquetas(HTMLParser):
         self.imgs: list[dict[str, str | None]] = []
         self.urls: list[str] = []
         self.srcset: list[str] = []
+        self.ids: set[str] = set()
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        self.ids |= {a[c] for c in ("id", "name") if a.get(c)}
         if tag == "img":
             self.imgs.append(a)
             if a.get("src"):
@@ -61,9 +64,13 @@ def _es_relativa(url: str) -> bool:
 
 
 def anclas(texto: str) -> set[str]:
-    """Las anclas que GitHub le pone a cada encabezado: en minúsculas, sin signos y con guiones por espacios."""
-    res: set[str] = set()
+    """Las anclas que GitHub le pone a cada encabezado: en minúsculas, sin signos y con guiones por espacios. Más los `id` del HTML."""
+    texto = NO_ES_TEXTO_RE.sub("", texto)
+    p = _Etiquetas()
+    p.feed(texto)
+    res: set[str] = set(p.ids)
     for titulo in TITULO_RE.findall(texto):
+        titulo = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", titulo)  # de un enlace, solo su texto
         base = re.sub(r"[^\w\- ]", "", titulo.lower()).replace(" ", "-")
         ancla, n = base, 0
         while ancla in res:
@@ -119,12 +126,15 @@ def revisar_readme(raiz: Path) -> list[str]:
 def revisar_fichas(raiz: Path) -> list[str]:
     """Las fichas de proyectos/: sus enlaces, y que el README lleve a cada una."""
     readme = raiz / "README.md"
-    enlaces = set(MD_LINK_RE.findall(readme.read_text(encoding="utf-8"))) if readme.exists() else set()
+    texto = NO_ES_TEXTO_RE.sub("", readme.read_text(encoding="utf-8")) if readme.exists() else ""
+    p = _Etiquetas()
+    p.feed(texto)
+    enlazadas = {e.split("#")[0].removeprefix("./") for e in p.urls + MD_LINK_RE.findall(texto)}
     errores = []
     for ficha in sorted((raiz / "proyectos").glob("*.md")):
         nombre = ficha.relative_to(raiz).as_posix()
         errores += revisar_md(raiz, nombre)
-        if nombre not in {e.split("#")[0] for e in enlaces}:
+        if nombre not in enlazadas:
             errores.append(f"{nombre}: el README no enlaza esta ficha")
     return errores
 

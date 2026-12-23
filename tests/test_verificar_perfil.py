@@ -90,6 +90,12 @@ class PruebasReadme(RepoTemporal):
         self.assertIn("#sobre-mí-2", errores[0])
         self.assertIn("LEEME.md#chao", errores[1])
 
+    def test_anclas_de_encabezados_con_enlace_y_de_html(self):
+        self.escribir("README.md", "## [supermcp](https://x.cl)\n<a id=\"arriba\"></a>\n```\n# instalar\n```\n<!--\n# oculto\n-->\n"
+                                   "[a](#supermcp) [b](#arriba) [c](#instalar) [d](#oculto)")
+        errores = vp.revisar_readme(self.raiz)
+        self.assertEqual([e.split(": ")[-1] for e in errores], ["#instalar", "#oculto"])
+
 
 class PruebasFichas(RepoTemporal):
     def setUp(self):
@@ -105,6 +111,20 @@ class PruebasFichas(RepoTemporal):
         # Lo relativo sale de la carpeta de la ficha: README.md desde proyectos/ no existe.
         self.escribir("proyectos/a.md", "# A\n[x](README.md) [y](../README.md#otra) [z](http://x.cl)")
         self.assertEqual(len(vp.revisar(self.raiz)), 3, vp.revisar(self.raiz))
+
+    def test_imagen_de_una_ficha(self):
+        self.escribir("en-la-raiz.png", "x")
+        self.escribir("proyectos/a.md", '<img src="../en-la-raiz.png" alt="a" /> <img src="en-la-raiz.png" alt="b" />')
+        self.assertEqual(vp.revisar(self.raiz), ["proyectos/a.md: imagen local que no existe: en-la-raiz.png"])
+
+    def test_ficha_enlazada_de_otras_formas(self):
+        self.escribir("proyectos/a.md", "# A")
+        for texto in ('<a href="proyectos/a.md">A</a>', "[A](./proyectos/a.md)", "# T\n[A](proyectos/a.md#a)"):
+            with self.subTest(texto=texto):
+                self.escribir("README.md", texto)
+                self.assertEqual(vp.revisar(self.raiz), [])
+        self.escribir("README.md", "<!-- [A](proyectos/a.md) -->")
+        self.assertEqual(len(vp.revisar(self.raiz)), 1)
 
     def test_ficha_sin_enlace_desde_el_readme(self):
         self.escribir("proyectos/a.md", "# A")
