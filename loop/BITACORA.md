@@ -35,3 +35,14 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Issues: sin pedidos
 - PR: #18
 - Siguiente: el portafolio (`src/datos.js`) todavía dice «no sale por ningún lado»; se corrige en su repo.
+
+## Loop 4 · PROYECTOS · 2026-12-23
+- Qué: el perfil suma Políglota, con su repositorio público, su stack y qué enseña.
+- Por qué: es público y faltaba. Decisión provisional: sumarlo se le preguntó al dueño.
+- Verificación: puerta VERDE; README, `frontend/package.json`, `backend/requirements.txt` y `frontend/src/vim/engine.ts` de Poliglota leídos en la iteración. No se vio dibujado.
+- Rinde: producto
+- Skills: on-page-seo (de turno: la primera frase dice qué enseña, con las palabras con que se busca), revision-adversaria.
+- Revisión: subagente (listo con reservas: «un editor Vim de verdad» no era cierto; corregido)
+- Issues: sin pedidos
+- PR: #19
+- Siguiente: falta R6 Replay Lab, también público.
