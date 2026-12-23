@@ -38,7 +38,7 @@ terminal, sobre la cordillera de Santiago, que cambia con la hora.
   dibujada en SVG, con la luz de la hora real.
 - [**GraphBranch**](https://github.com/bfigueroa99/GraphBranch) · código público · <sub>JavaScript · Three.js · D3 · Electron</sub><br />
   Las ramas de un repositorio de GitHub, GitLab, Codeberg o Bitbucket dibujadas en vivo, en 3D o en 2D, con avisos de
-  cada commit, pull request y release.
+  los commits y pull requests nuevos.
 - [**Brunell.io**](proyectos/brunell.md) · 🔒 código privado, trabajo en la empresa · <sub>Django · YOLO</sub><br />
   Analítica de video con IA: un backend de eventos, detección en vivo y un panel de reportes.
 - [**Media Master**](proyectos/media-master.md) · 🔒 código privado, proyecto de tesis · <sub>Django · React</sub><br />
