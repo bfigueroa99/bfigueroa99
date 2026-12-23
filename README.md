@@ -24,7 +24,8 @@ herramientas para que los agentes de IA trabajen con orden y sin sorpresas.
 ## Proyectos
 
 También los puedes recorrer en mi [portafolio](https://portafolio-f99-s-projects.vercel.app): un escritorio con su
-terminal, sobre la cordillera de Santiago, que cambia con la hora.
+terminal, sobre la cordillera de Santiago, que cambia con la hora. Los proyectos con 🔒 no tienen el código a la vista:
+su nombre abre una ficha con qué hacen y con qué están hechos. Los demás abren su repositorio.
 
 - [**supermcp**](proyectos/supermcp.md) · 🔒 código privado · <sub>Python · FastMCP</sub><br />
   Un servidor MCP que reúne en uno solo las herramientas de otros servidores, APIs, bases de datos y el navegador. Por
@@ -49,8 +50,6 @@ terminal, sobre la cordillera de Santiago, que cambia con la hora.
   Analítica de video con IA: un backend de eventos, detección en vivo y un panel de reportes.
 - [**Media Master**](proyectos/media-master.md) · 🔒 código privado, proyecto de tesis · <sub>Django · React</sub><br />
   Un juego para aprender a distinguir noticias reales de falsas.
-
-<sub>Con 🔒, el nombre abre una ficha con qué hace y con qué está hecho; sin él, el repositorio.</sub>
 
 ## Tecnologías
 
@@ -80,4 +79,4 @@ terminal, sobre la cordillera de Santiago, que cambia con la hora.
 <img alt="Git" src="insignias/git.svg" />
 <img alt="uv" src="insignias/uv.svg" />
 
-<sub>El banner es la escena del portafolio a la hora del arrebol.</sub>
+El banner es la escena del portafolio a la hora del arrebol.
