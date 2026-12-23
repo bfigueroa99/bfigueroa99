@@ -27,9 +27,9 @@ También los puedes recorrer en mi [portafolio](https://portafolio-f99-s-project
 terminal, sobre la cordillera de Santiago, que cambia con la hora.
 
 - [**supermcp**](proyectos/supermcp.md) · 🔒 código privado · <sub>Python · FastMCP</sub><br />
-  Un servidor MCP que junta detrás de uno solo las herramientas de otros servidores, APIs, bases de datos y el
-  navegador. Nada escribe sin aprobación y los secretos no salen nunca. Con 306 herramientas de 16 servidores, el
-  listado que ve el modelo baja de 287 KB a 1,7 KB.
+  Un servidor MCP que reúne en uno solo las herramientas de otros servidores, APIs, bases de datos y el navegador. Por
+  defecto, nada escribe sin aprobación, y las claves de su configuración no llegan al modelo. Con 306 herramientas de 16
+  servidores, el listado que ve el modelo baja de 287 KB a 1,7 KB.
 - [**skillsf99**](proyectos/skillsf99.md) · 🔒 código privado · <sub>Python · Agent Skills</sub><br />
   Más de 600 skills para Claude Code y Codex en un catálogo por áreas, cada una con su procedencia: origen fijado,
   licencia y sha256. Un loop de agentes lo mantiene.
