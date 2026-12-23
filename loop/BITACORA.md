@@ -56,3 +56,14 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Revisión: subagente (listo con reservas: falsos positivos con formas normales de enlazar; corregidos con prueba)
 - Issues: sin pedidos
 - PR: #20
+
+## Loop 6 · PROYECTOS · 2026-12-23
+- Qué: el perfil suma R6 Replay Lab, con su repositorio público, su stack y qué hace.
+- Por qué: es público y faltaba. El dueño confirmó hoy sumar este, GraphBranch y Políglota (loops 2 y 4).
+- Verificación: puerta VERDE; README, `requirements.txt` y `frontend/package.json` de r6-replay-lab leídos en la iteración. Visto en Chromium con el CSS de Markdown de GitHub (`github-markdown-css`), en claro, en oscuro y a 500 px.
+- Rinde: producto
+- Skills: plain-language (de turno, tras saltar cazar-bugs, que revisa código: sin jerga del juego), revision-adversaria.
+- Revisión: subagente (no encontró cómo romperlo; dos menores corregidos)
+- Issues: sin pedidos
+- PR: #21
+- Siguiente: en el teléfono, la nota al pie de «Proyectos» se escribe encima de sí misma: GitHub le pone `line-height: 0` a `<sub>`.
