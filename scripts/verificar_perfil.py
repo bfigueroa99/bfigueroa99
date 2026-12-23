@@ -9,7 +9,7 @@ README.md y las fichas de proyectos/*.md:
   - toda imagen está en el repo: si la sirve otro y se cae, el perfil queda con huecos;
   - toda imagen local (src relativo, o en el srcset de un <source> de <picture>) existe en el repo;
   - todo enlace local (relativo, sin contar «#ancla») apunta a un archivo que existe;
-  - toda «#ancla» de este repo tiene su encabezado;
+  - toda «#ancla» de este repo, o de la página del perfil, tiene su encabezado;
   - toda ficha de proyectos/ está enlazada desde el README;
   - los enlaces y fuentes son https:, mailto: o relativos (nada de http: plano).
 insignias/*.svg:
@@ -31,6 +31,7 @@ SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 CRON_RE = re.compile(r"""cron:\s*["']?([^"'\n#]+)""")
 USES_RE = re.compile(r"""^\s*-?\s*uses:\s*["']?([^"'\s#]+)""", re.MULTILINE)
 CONTRASTE_MINIMO = 4.5
+PERFIL = "https://github.com/bfigueroa99"  # la página que muestra el README.md de la raíz
 HEX_RE = re.compile(r"^#(?:[0-9a-fA-F]{3}){1,2}$")
 MD_LINK_RE = re.compile(r"\]\(([^)\s]+)")
 TITULO_RE = re.compile(r"^#{1,6}\s+(.+?)\s*#*$", re.MULTILINE)
@@ -118,6 +119,11 @@ def revisar_md(raiz: Path, nombre: str) -> list[str]:
             elif ancla and destino.suffix == ".md" and unquote(ancla) not in anclas(destino.read_text(encoding="utf-8")):
                 errores.append(f"{nombre}: ancla sin encabezado: {url}")
             continue
+        pagina, _, ancla = url.partition("#")
+        readme = raiz / "README.md"
+        if ancla and pagina.rstrip("/") == PERFIL and readme.exists() \
+                and unquote(ancla) not in anclas(readme.read_text(encoding="utf-8")):
+            errores.append(f"{nombre}: ancla sin encabezado: {url}")
         if not url.startswith(("https://", "mailto:")):
             errores.append(f"{nombre}: enlace que no es https ni mailto: {url[:80]}")
     return errores
