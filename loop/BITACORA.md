@@ -98,3 +98,14 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Revisión: subagente (listo con reservas: un color con nombre pasaba sin medirse; corregido con prueba)
 - Issues: sin pedidos
 - PR: #24
+
+## Loop 10 · PROYECTOS · 2026-12-23
+- Qué: Brunell.io dice su stack de hoy (Python, FastAPI, YOLO y PostgreSQL) y qué hace en palabras simples, en el perfil y en la ficha.
+- Por qué: decía Django, que era el backend de 2025; ese repo está archivado.
+- Verificación: puerta VERDE; README y archivos de dependencias de los repos de Brunell, leídos con gh api en la iteración.
+- Rinde: producto
+- Skills: plain-language (de turno, tras saltar design-critique y broken-links, que no tocan este cambio), source-driven-development, revision-adversaria.
+- Revisión: subagente (listo con reservas: la ficha citaba como fuente un texto que dice Django; corregido)
+- Issues: sin pedidos
+- PR: #25
+- Siguiente: el portafolio (`src/datos.js`) todavía dice Django; se corrige en su repo.
