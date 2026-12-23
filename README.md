@@ -42,17 +42,23 @@ su nombre abre una ficha con qué hacen y con qué están hechos. Los demás abr
 
 - [**GraphBranch**](https://github.com/bfigueroa99/GraphBranch) · <sub>JavaScript · Three.js · D3 · Electron</sub><br />
   Las ramas de un repositorio de GitHub, GitLab, Codeberg o Bitbucket dibujadas en vivo, en 3D o en 2D, con avisos de
-  los commits y pull requests nuevos.<br />
+  los commits y pull requests nuevos.
+
   <a href="https://github.com/bfigueroa99/GraphBranch"><img alt="Repositorio de demostración en GraphBranch: seis ramas de colores en 3D, con su nombre y los commits como esferas" src="capturas/graphbranch-ramas-en-3d.webp" width="480" /></a>
+
 - [**Políglota**](https://github.com/bfigueroa99/Poliglota) · <sub>TypeScript · React · Django</sub><br />
   Un juego para aprender a programar y a usar herramientas como Vim, Git y Docker: lecciones cortas, ejercicios y un
-  jefe al final de cada mundo. También enseña ciencias de la computación.<br />
+  jefe al final de cada mundo. También enseña ciencias de la computación.
+
   <a href="https://github.com/bfigueroa99/Poliglota"><img alt="Inicio de Políglota: «Aprende a programar jugando», el botón Empezar y Peuco, el ave rapaz de Chile que acompaña al jugador" src="capturas/poliglota-inicio.webp" width="480" /></a>
+
 - [**R6 Replay Lab**](https://github.com/bfigueroa99/r6-replay-lab) · <sub>Python · Django · React</sub><br />
   Lee las repeticiones de tus partidas de Rainbow Six Siege en tu propio PC, con Windows, y te dice con números en qué
   estás fallando: duelos de apertura, muertes que nadie vengó, mapas y operadores. La captura usa datos
-  inventados.<br />
+  inventados.
+
   <a href="https://github.com/bfigueroa99/r6-replay-lab"><img alt="Consejos de R6 Replay Lab con datos de demostración: «Aportas algo en solo el 42% de las rondas» y «El 92% de tus muertes no las venga nadie», cada uno con su cuenta y qué hacer" src="capturas/r6-replay-lab-coach.webp" width="480" /></a>
+
 - [**Portafolio**](https://github.com/bfigueroa99/Portafolio) · <sub>React · Vite · SVG</sub><br />
   Mi sitio: un escritorio Linux, al estilo de GNOME, con ventanas, dock y terminal sobre una escena de Santiago
   dibujada en SVG, con la luz de la hora real.
