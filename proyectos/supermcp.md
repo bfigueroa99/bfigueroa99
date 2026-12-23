@@ -23,4 +23,8 @@ que le queda más espacio para la tarea.
 
 Python, FastMCP, el sandbox Monty y uv.
 
+## Verlo andando
+
+El código es privado, pero te lo puedo mostrar: [pide una demo de supermcp](mailto:bfigueroa@miuandes.cl?subject=Demo%20de%20supermcp).
+
 [Volver a los proyectos](../README.md#proyectos)
