@@ -285,3 +285,14 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Revisión: subagente general-purpose; encontró que la premisa del arreglo era falsa, y se deshizo.
 - Issues: ninguno.
 - PR: #43.
+
+## Loop 28 · PROYECTOS · 2026-12-24
+- Qué: lo que el perfil dice de cada proyecto coincide con los repos de hoy; nada que cambiar.
+- Por qué: tocaba PROYECTOS por deuda.
+- Verificación: puerta VERDE; leídos los README de GraphBranch (publicó versión el 23), Políglota y R6 Replay Lab, y las fichas del portafolio; supermcp mantiene 306 herramientas y sus pesos, y skillsf99 tiene 705 skills en su release y 721 en dev. La captura del portafolio, rehecha con su release del 23, sale igual a la guardada.
+- Rinde: nada
+- Skills: de turno, on-page-seo (títulos, alt y enlaces: nada que cambiar).
+- Revisión: subagente general-purpose del loop 26, que comprobó la entrada nueva; el README no cambió después.
+- Issues: ninguno.
+- PR: #44.
+- Siguiente: decide el dueño: si se queda el libro, si suma Loft (`messager-pidge`), y si agrega cargo, fechas y formación.
