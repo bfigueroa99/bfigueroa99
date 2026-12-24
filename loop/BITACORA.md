@@ -275,3 +275,13 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Revisión: subagente general-purpose; un hallazgo, corregido: no todos los ejemplos tienen prueba.
 - Issues: ninguno.
 - PR: #42.
+
+## Loop 27 · CORRECCION · 2026-12-24
+- Qué: el perfil releído tras sumar el libro; no hay nada que corregir. La lección L-7 queda corregida.
+- Por qué: tocaba CORRECCION por deuda.
+- Verificación: puerta VERDE; los enlaces a GitHub responden 200 (LinkedIn y el portafolio no se pueden abrir desde esta red). Un arreglo a las líneas en `<sub>` se deshizo en la misma rama: el texto montado era de la página de prueba, sin `<!DOCTYPE html>`; medido con él a 320, 360, 390 y 500 px, nada se monta.
+- Rinde: nada
+- Skills: de turno, design-critique (mirar a ancho de teléfono; su hallazgo resultó falso, no aportó cambios); saltadas, living-docs-governance (el foco era visual) y broken-links (los enlaces ya se probaron).
+- Revisión: subagente general-purpose; encontró que la premisa del arreglo era falsa, y se deshizo.
+- Issues: ninguno.
+- PR: #43.
