@@ -265,3 +265,13 @@ Los campos los exige `python3 loop/loop.py cierre N`; el formato está en LOOP.m
 - Revisión: subagente general-purpose, probó casos en repos temporales; prefijos y pushes directos, bien. Queda un borde: una INTEGRA que rinda «nada» o «loop» no despierta el reposo; una INTEGRA que trae cambios se anota como producto.
 - Issues: ninguno.
 - PR: #40.
+
+## Loop 26 · PROYECTOS · 2026-12-24
+- Qué: el libro de estudio `ciencias_computacionales` entra a «Proyectos»; su grupo pasa a «Proyectos con el código a la vista».
+- Por qué: es un repositorio público que faltaba en la lista. Lo decidió la sesión que coordina, no el dueño: si él no lo quiere, se saca.
+- Verificación: puerta VERDE; leídos el README, los capítulos y las pruebas de su `main` (213 en verde); README mirado como imagen.
+- Rinde: producto
+- Skills: de turno, ux-copy (decir que se abre el fuente en LaTeX y no un PDF); saltada, python-patterns (no toca Python).
+- Revisión: subagente general-purpose; un hallazgo, corregido: no todos los ejemplos tienen prueba.
+- Issues: ninguno.
+- PR: #42.
