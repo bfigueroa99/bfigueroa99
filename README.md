@@ -66,8 +66,8 @@ su nombre abre una ficha con qué hacen y con qué están hechos. Los demás abr
   <a href="https://github.com/bfigueroa99/Portafolio"><img alt="El portafolio a las 13:00: ventanas y una terminal con la lista de comandos, sobre la cordillera y los edificios de Santiago de día" src="capturas/portafolio-escritorio.webp" width="480" /></a>
 
 - [**Ciencias de la Computación y Programación**](https://github.com/bfigueroa99/ciencias_computacionales) · <sub>LaTeX · Python</sub><br />
-  Mi libro de estudio: algoritmos, ordenamiento y estructuras de datos, y las bases de Python y JavaScript. Los ejemplos
-  de Python se ejecutan y tienen pruebas. Está escrito en LaTeX; el PDF se compila con las instrucciones del repositorio.
+  Mi libro de estudio: algoritmos, ordenamiento y estructuras de datos, y las bases de Python y JavaScript. Casi todos los
+  ejemplos de Python tienen pruebas. Está escrito en LaTeX; el PDF se compila con las instrucciones del repositorio.
 
 ### Trabajo y tesis
 
