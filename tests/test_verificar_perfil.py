@@ -170,14 +170,6 @@ class PruebasInsignias(RepoTemporal):
         self.assertEqual(vp.revisar(self.raiz), [])
 
 
-class PruebasSub(RepoTemporal):
-    def test_sub_que_se_puede_partir(self):
-        self.escribir("README.md", "# A\n<sub>Python · Django</sub>")
-        self.assertIn("se puede partir", vp.revisar_readme(self.raiz)[0])
-        self.escribir("README.md", "# A\n<sub>Python&nbsp;·&nbsp;Django</sub>")
-        self.assertEqual(vp.revisar_readme(self.raiz), [])
-
-
 class PruebasWorkflow(RepoTemporal):
     def test_workflow_correcto(self):
         self.assertEqual(vp.revisar_workflow(self.escribir(".github/workflows/a.yml", WF_BIEN)), [])

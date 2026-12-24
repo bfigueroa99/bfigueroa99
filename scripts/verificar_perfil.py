@@ -11,8 +11,7 @@ README.md y las fichas de proyectos/*.md:
   - todo enlace local (relativo, sin contar «#ancla») apunta a un archivo que existe;
   - toda «#ancla» de este repo, o de la página del perfil, tiene su encabezado;
   - toda ficha de proyectos/ está enlazada desde el README;
-  - los enlaces y fuentes son https:, mailto: o relativos (nada de http: plano);
-  - un <sub> no se parte en dos líneas (va con &nbsp;): GitHub le da alto de línea 0 y se monta sobre el texto de abajo.
+  - los enlaces y fuentes son https:, mailto: o relativos (nada de http: plano).
 insignias/*.svg:
   - el texto contrasta con su fondo al menos 4,5 a 1 (WCAG 1.4.3).
 .github/workflows/*.yml:
@@ -37,7 +36,6 @@ HEX_RE = re.compile(r"^#(?:[0-9a-fA-F]{3}){1,2}$")
 MD_LINK_RE = re.compile(r"\]\(([^)\s]+)")
 TITULO_RE = re.compile(r"^#{1,6}\s+(.+?)\s*#*$", re.MULTILINE)
 NO_ES_TEXTO_RE = re.compile(r"^(```|~~~).*?^\1|<!--.*?-->", re.MULTILINE | re.DOTALL)
-SUB_RE = re.compile(r"<sub>(.*?)</sub>", re.DOTALL)
 MD_IMG_RE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)")
 
 
@@ -106,9 +104,6 @@ def revisar_md(raiz: Path, nombre: str) -> list[str]:
     for src in p.srcset:
         if _es_relativa(src) and not (carpeta / src.split("#")[0]).exists():
             errores.append(f"{nombre}: imagen local que no existe (srcset): {src}")
-    for sub in SUB_RE.findall(NO_ES_TEXTO_RE.sub("", texto)):
-        if re.search(r"[ \t\n]", sub):
-            errores.append(f"{nombre}: <sub> que se puede partir (usa &nbsp;): {sub[:60]}")
     imagenes = {img.get("src") for img in p.imgs} | set(p.srcset)
     for src in sorted({s for s in imagenes if s} | set(MD_IMG_RE.findall(texto))):
         if not _es_relativa(src):

@@ -31,7 +31,8 @@ podía armar su commit o volvía a tomar un número ocupado → el prompt, la sk
 `+refs/heads/*:refs/remotes/origin/*` · ya es prueba (`test_un_clon_de_una_sola_rama_ve_las_ramas_del_loop`) · mejora
 fuera del loop, 2026-12-21
 
-L-7 · visto 1 · una nota entera en `<sub>` se escribía encima de sí misma en el teléfono: el CSS de GitHub le pone
-`line-height: 0`, y al pasar a dos líneas se pisan → `<sub>` solo para pocas palabras dentro de una línea, nunca para un
-párrafo; y mirar el perfil a 320 px con `github-markdown-css` antes de dar por bueno un cambio de texto · loop 7,
-2026-12-23
+L-7 · visto 2 · una nota en `<sub>` parecía escribirse encima de sí misma en el teléfono, y el loop 27 quiso arreglar lo
+mismo en las tecnologías de cada proyecto: era la página de prueba, sin `<!DOCTYPE html>`, que Chrome abre en modo
+antiguo; con él, como en GitHub, nada se monta → la página para mirar el perfil con `github-markdown-css` lleva
+`<!DOCTYPE html>` (`document.compatMode` dice `CSS1Compat`) antes de dar por cierto un defecto visual · no se vuelve
+prueba: esa página no vive en el repo · loops 7 y 27, 2026-12-24
