@@ -38,7 +38,7 @@ su nombre abre una ficha con qué hacen y con qué están hechos. Los demás abr
   Una skill es una carpeta con instrucciones que un agente de IA lee antes de una tarea. Aquí hay más de 700, para Claude
   Code y Codex, ordenadas por áreas, y de cada una se sabe de dónde salió y si alguien la cambió.
 
-### Aplicaciones con el código a la vista
+### Proyectos con el código a la vista
 
 - [**GraphBranch**](https://github.com/bfigueroa99/GraphBranch) · <sub>JavaScript · Three.js · D3 · Electron</sub><br />
   Las ramas de un repositorio de GitHub, GitLab, Codeberg o Bitbucket dibujadas en vivo, en 3D o en 2D, con avisos de
@@ -64,6 +64,10 @@ su nombre abre una ficha con qué hacen y con qué están hechos. Los demás abr
   dibujada en SVG, con la luz de la hora real.
 
   <a href="https://github.com/bfigueroa99/Portafolio"><img alt="El portafolio a las 13:00: ventanas y una terminal con la lista de comandos, sobre la cordillera y los edificios de Santiago de día" src="capturas/portafolio-escritorio.webp" width="480" /></a>
+
+- [**Ciencias de la Computación y Programación**](https://github.com/bfigueroa99/ciencias_computacionales) · <sub>LaTeX · Python</sub><br />
+  Mi libro de estudio: algoritmos, ordenamiento y estructuras de datos, y las bases de Python y JavaScript. Casi todos los
+  ejemplos de Python tienen pruebas. Está escrito en LaTeX; el PDF se compila con las instrucciones del repositorio.
 
 ### Trabajo y tesis
 
