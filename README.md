@@ -27,17 +27,6 @@ También los puedes recorrer en mi [portafolio](https://portafolio-f99-s-project
 terminal, sobre la cordillera de Santiago, que cambia con la hora. Los proyectos con 🔒 no tienen el código a la vista:
 su nombre abre una ficha con qué hacen y con qué están hechos. Los demás abren su repositorio.
 
-### Herramientas para agentes de IA
-
-- [**supermcp**](proyectos/supermcp.md) · 🔒 código privado · <sub>Python · FastMCP</sub><br />
-  MCP es el protocolo con que un agente de IA usa herramientas de afuera. supermcp reúne en un solo servidor las de otros
-  servidores MCP, APIs, bases de datos y el navegador. Por defecto, nada escribe sin aprobación, y las claves de su
-  configuración no llegan al modelo. Con 306 herramientas, su lista pesa 287 KB; el modelo recibe 1,7 KB y busca la que
-  necesita.
-- [**skillsf99**](proyectos/skillsf99.md) · 🔒 código privado · <sub>Python · Agent Skills</sub><br />
-  Una skill es una carpeta con instrucciones que un agente de IA lee antes de una tarea. Aquí hay más de 700, para Claude
-  Code y Codex, ordenadas por áreas, y de cada una se sabe de dónde salió y si alguien la cambió.
-
 ### Proyectos con el código a la vista
 
 - [**GraphBranch**](https://github.com/bfigueroa99/GraphBranch) · <sub>JavaScript · Three.js · D3 · Electron</sub><br />

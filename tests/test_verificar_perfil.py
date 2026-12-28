@@ -91,8 +91,8 @@ class PruebasReadme(RepoTemporal):
         self.assertIn("LEEME.md#chao", errores[1])
 
     def test_anclas_de_encabezados_con_enlace_y_de_html(self):
-        self.escribir("README.md", "## [supermcp](https://x.cl)\n<a id=\"arriba\"></a>\n```\n# instalar\n```\n<!--\n# oculto\n-->\n"
-                                   "[a](#supermcp) [b](#arriba) [c](#instalar) [d](#oculto)")
+        self.escribir("README.md", "## [un proyecto](https://x.cl)\n<a id=\"arriba\"></a>\n```\n# instalar\n```\n<!--\n# oculto\n-->\n"
+                                   "[a](#un-proyecto) [b](#arriba) [c](#instalar) [d](#oculto)")
         errores = vp.revisar_readme(self.raiz)
         self.assertEqual([e.split(": ")[-1] for e in errores], ["#instalar", "#oculto"])
 
